@@ -18,8 +18,8 @@ from pathlib import Path
 
 import jsonschema
 
-from validate_plugins import (LISTINGS, MCP_SCHEMA, NAMES, ROOT, SCHEMA, listing, mcp_config, validate_all,
-                              validate_plugin)
+from validate_plugins import (CLAUDE_ICON, LISTINGS, MCP_SCHEMA, NAMES, OPENAI_ICON, ROOT, SCHEMA, listing,
+                              mcp_config, validate_all, validate_plugin)
 
 # O que fica fora do pacote da OpenAI, no primeiro nível da pasta do plugin.
 OPENAI_SKIP = {".claude-plugin", ".codex-plugin", "agents", ".gitignore"}
@@ -74,6 +74,8 @@ def package_openai(name: str, folder: Path, output: Path) -> Path:
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as archive:
         archive.writestr("plugin.json", json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
         archive.writestr("mcp.json", json.dumps(mcp_config(name), ensure_ascii=False, indent=2) + "\n")
+        # O ícone mora em .claude-plugin/ (que fica fora deste pacote); o logo do Codex o lê em assets/.
+        archive.write(folder / CLAUDE_ICON, OPENAI_ICON)
         for source in sorted(folder.rglob("*")):
             relative = source.relative_to(folder)
             if source.is_file() and relative.parts[0] not in OPENAI_SKIP:
