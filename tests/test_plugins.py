@@ -162,7 +162,13 @@ class PackageContractTests(unittest.TestCase):
             (dest / "templates").mkdir()
             (dest / "templates/dashboard.html").write_text("<html></html>")
             (dest / "package.json").write_text("{}")
-            shutil.copy(dest / "assets/icon.png", dest / ".claude-plugin/icon.png")
+            # AUTO_REFUSED de 11/2026: ícone citado num manifesto (o logo do Codex) e imagem fora do lugar.
+            overlay = dest / ".codex-plugin/plugin.json"
+            data = json.loads(overlay.read_text())
+            data["interface"]["logo"] = "./.claude-plugin/icon.png"
+            overlay.write_text(json.dumps(data))
+            (dest / "assets").mkdir()
+            shutil.copy(dest / ".claude-plugin/icon.png", dest / "assets/extra.png")
             (dest / "setup.md").write_text("Read `GEMINI_API_KEY` from the environment.")
             readme = dest / "README.md"
             # Tira a palavra Privacy de qualquer rótulo de link ([Privacy], [Privacy Policy] …).
@@ -172,18 +178,23 @@ class PackageContractTests(unittest.TestCase):
             skill.write_text(text.replace("description: ", "description: wrapped\n  ", 1))
             found = "\n".join(portal_issues(dest))
             for expected in ("plugin.json agent-plugins", "prepare.py", "dashboard.html", "package.json",
-                             ".claude-plugin/icon.png", "setup.md", "Frontmatter", "Privacy"):
+                             "citada em .codex-plugin/plugin.json", "assets/extra.png", "setup.md",
+                             "Frontmatter", "Privacy"):
                 with self.subTest(expected=expected):
                     self.assertIn(expected, found)
             self.assertTrue(autofix(dest))
             self.assertNotIn("Frontmatter", "\n".join(portal_issues(dest)))
 
-    def test_plugins_have_no_agent_plugins_manifest_or_unused_icon(self):
+    def test_plugins_keep_the_icon_where_the_directory_finds_it_and_never_cite_it(self):
         for name in NAMES:
             with self.subTest(plugin=name):
                 folder = ROOT / "plugins" / name
                 self.assertFalse((folder / "plugin.json").exists())
-                self.assertFalse((folder / ".claude-plugin/icon.png").exists())
+                self.assertTrue((folder / ".claude-plugin/icon.png").is_file())
+                self.assertFalse((folder / "assets").exists())
+                for path in folder.rglob("*"):
+                    if path.is_file() and path.suffix in {".md", ".json", ".yaml", ".yml", ".txt"}:
+                        self.assertNotIn("icon.png", path.read_text(), str(path.relative_to(ROOT)))
 
     def test_internal_plugins_follow_the_package_standard_but_never_ship_publicly(self):
         reports = {report["plugin"]: report for report in validate_all()}
@@ -225,6 +236,7 @@ class PackageContractTests(unittest.TestCase):
             shutil.copytree(ROOT / "plugins/sofia-english", dest)
             # Uma Sofia completa traz o conector; a cópia de exemplo ganha um para a checagem chegar aos caminhos.
             (dest / ".mcp.json").write_text('{"mcpServers": {"exemplo": {"url": "https://example.com/mcp"}}}')
+            (dest / "assets").mkdir(exist_ok=True)
             (dest / "assets/Fonte[wght].ttf").write_bytes(b"x")
             report = validate_complete(dest)
             self.assertTrue(any("Fonte[wght].ttf" in e for e in report["errors"]))

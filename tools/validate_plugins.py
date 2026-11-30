@@ -174,6 +174,14 @@ IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico"}
 CREDENTIAL_READ = re.compile(r"process\.env|os\.environ|getenv\(|\$\{?[A-Z][A-Z0-9_]*_(?:KEY|TOKEN|SECRET)\b"
                              r"|\b[A-Z][A-Z0-9_]*_(?:API_KEY|TOKEN|SECRET)\b")
 FRONT_LINE = re.compile(r"[A-Za-z_][\w-]*:( .*)?|- .*")
+# Ícone do diretório da Anthropic: o portal o acha neste caminho sem campo nenhum. Recusa real
+# de 11/2026 (sofia-english 2.0.1, AUTO_REFUSED): imagem cujo nome aparece em manifesto, script ou
+# configuração do pacote é tratada como arquivo que o código pode rodar. Por isso nenhum texto do
+# pacote do Claude cita o ícone; o logo do Codex só existe no pacote da OpenAI (ver OPENAI_ICON).
+CLAUDE_ICON = ".claude-plugin/icon.png"
+# Onde o pacote da OpenAI guarda o ícone (logo e composerIcon de listings/<nome>.json).
+OPENAI_ICON = "assets/icon.png"
+OPENAI_ICON_FIELDS = ("logo", "composerIcon")
 
 
 def frontmatter_lines(text: str) -> list[str] | None:
@@ -218,8 +226,13 @@ def portal_issues(folder: Path) -> list[str]:
             issues.append(f"Tipo de arquivo recusado: {rel}")
         if path.read_bytes()[:2] == b"#!":
             issues.append(f"Arquivo executável (#!): {rel}")
-        if path.suffix.lower() in IMAGE_SUFFIXES and rel not in corpus and f"./{rel}" not in corpus:
-            issues.append(f"Imagem sem uso no pacote: {rel}")
+        if path.suffix.lower() in IMAGE_SUFFIXES:
+            if rel != CLAUDE_ICON:
+                issues.append(f"Imagem fora de {CLAUDE_ICON} (o portal só aceita o ícone do plugin): {rel}")
+            cited = [str(p.relative_to(folder)) for p, t in texts.items() if path.name in t]
+            if cited:
+                issues.append(f"Imagem citada em {', '.join(sorted(cited))} (o portal a trata como código "
+                              f"que roda): {rel}")
     for path, text in texts.items():
         rel = str(path.relative_to(folder))
         if CREDENTIAL_READ.search(text):
@@ -313,9 +326,10 @@ def validate_plugin(folder: Path) -> dict:
                     gaps.append(field)
             else:
                 check(url.startswith("https://") and len(url) <= 1024, f"Endereço inválido: {field}")
-        for field in ("logo", "composerIcon"):
-            path = contained(folder, interface[field])
-            check(interface[field].startswith("./"), "O caminho do ícone deve começar com ./")
+        for field in OPENAI_ICON_FIELDS:
+            # O ícone mora em .claude-plugin/ no repositório; o package_openai o grava em assets/.
+            check(interface[field] == f"./{OPENAI_ICON}", f"{field} deve ser ./{OPENAI_ICON}")
+            path = contained(folder, CLAUDE_ICON)
             with Image.open(path) as icon:
                 minimum = 256 if field == "logo" else 48
                 check(icon.format == "PNG" and icon.width == icon.height and minimum <= icon.width <= 4096,
@@ -334,7 +348,9 @@ def validate_plugin(folder: Path) -> dict:
         check(len(claude_manifest.get("description", "")) <= 500,
               "Descrição do .claude-plugin/plugin.json acima de 500 caracteres (o upload do claude.ai recusa)")
         overlay = json.loads((folder / ".codex-plugin/plugin.json").read_text())
-        check(overlay["interface"] == interface, "Interface Codex divergente")
+        # O overlay fica sem logo e composerIcon: dentro da pasta do plugin, nenhum texto cita o ícone.
+        same = {k: v for k, v in interface.items() if k not in OPENAI_ICON_FIELDS}
+        check(overlay["interface"] == same, "Interface Codex divergente (fora logo e composerIcon)")
         check(overlay.get("skills") == "./skills/", "Pasta de habilidades Codex inválida")
         check(not (folder / ".app.json").exists() and manifest.get("apps") is None and ext.get("apps") is None,
               "Vínculo privado de aplicativo no envio público")
