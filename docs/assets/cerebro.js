@@ -66,7 +66,7 @@
   }
 
   function desenhar(fig) {
-    var svg = el("svg", { viewBox: "0 0 640 400", class: "cerebro-tela", role: "img", "aria-label": fig.dataset.descricao || "" });
+    var svg = el("svg", { viewBox: "40 28 560 344", class: "cerebro-tela", role: "img", "aria-label": fig.dataset.descricao || "" });
     var defs = el("defs", {}, svg);
     var brilho = el("radialGradient", { id: "cerebro-brilho" }, defs);
     el("stop", { offset: "0", "stop-color": "#f6eedc", "stop-opacity": "0.9" }, brilho);
@@ -79,8 +79,9 @@
         el("circle", { cx: lado < 0 ? c[0] : 2 * MEIO - c[0], cy: c[1], r: c[2] }, g);
       });
     });
-    // Dobras, para parecer cérebro e não nuvem.
+    // Dobras, para parecer cérebro e não nuvem, e o sulco do meio, que separa as duas metades.
     var dobras = el("g", { class: "cerebro-dobras" }, svg);
+    el("path", { d: "M" + MEIO + " 66 C" + (MEIO - 6) + " 150 " + (MEIO + 6) + " 250 " + MEIO + " 336", class: "c-sulco" }, dobras);
     [
       "M120 170 q40 -30 80 0 t80 0", "M110 240 q36 24 72 0 t72 0", "M170 100 q30 22 70 6",
       "M190 320 q30 -20 64 -4", "M240 200 q20 -30 50 -20",
