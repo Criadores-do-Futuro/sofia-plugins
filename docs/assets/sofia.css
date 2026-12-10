@@ -1,0 +1,128 @@
+/* O que estas páginas têm a mais que as de instalar-sofia: os três passos, o login e o cérebro da Sofia.
+   As cores e as fontes vêm de estilo.css. */
+
+.trilha { display: flex; gap: 8px; list-style: none; padding: 0; margin: 0 0 32px; flex-wrap: wrap; }
+.trilha li {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 14px 8px 8px; border-radius: 999px;
+  background: var(--roxo-escuro); color: var(--creme-forte); font-size: 16px;
+}
+.trilha b {
+  display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--creme); color: var(--roxo-escuro);
+  font-family: "Silkscreen", ui-monospace, monospace; font-size: 13px;
+}
+.trilha a { color: inherit; text-decoration: none; }
+
+.precisa { background: var(--roxo-escuro); border-radius: 18px; padding: 20px 22px; margin: 0 0 40px; }
+.precisa h2 { margin: 0 0 10px; font-family: "Federo", Georgia, serif; font-weight: 400; font-size: 24px; color: var(--creme-forte); }
+.precisa ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.precisa li { padding-left: 34px; position: relative; color: var(--creme-forte); }
+.precisa li::before {
+  content: "✓"; position: absolute; left: 0; top: 1px;
+  width: 24px; height: 24px; border-radius: 6px; display: grid; place-items: center;
+  background: var(--foco); color: var(--roxo-escuro); font-weight: 700; font-size: 15px;
+}
+.precisa a { color: var(--creme-forte); font-weight: 700; }
+
+.passo { margin: 56px 0 0; scroll-margin-top: 16px; }
+.passo-topo { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+.passo-num {
+  flex: none; width: 52px; height: 52px; border-radius: 14px;
+  display: grid; place-items: center;
+  background: var(--creme); color: var(--roxo-escuro);
+  font-family: "Silkscreen", ui-monospace, monospace; font-size: 22px;
+  box-shadow: 0 4px 0 var(--roxo-escuro);
+}
+.passo h2 { margin: 0; font-family: "Federo", Georgia, serif; font-weight: 400; font-size: clamp(28px, 6vw, 36px); color: var(--creme-forte); line-height: 1.15; }
+.passo > p { margin: 8px 0 20px; }
+.passo .nota { font-size: 16px; color: var(--creme-apagado); }
+
+/* Passo 2: a janela de login desenhada. */
+.login { display: grid; gap: 24px; align-items: center; }
+@media (min-width: 760px) { .login { grid-template-columns: 1.1fr 1fr; } }
+.login-tela { width: 100%; height: auto; display: block; }
+.l-janela { fill: var(--creme-forte); }
+.l-barra { fill: var(--creme); }
+.l-endereco { fill: var(--creme-forte); stroke: var(--creme-apagado); }
+.l-texto { fill: var(--roxo-escuro); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.l-cadeado { fill: var(--roxo); }
+.l-titulo { font-family: "Federo", Georgia, serif; }
+.l-botao { fill: var(--roxo); }
+.l-botao-texto { fill: var(--creme-forte); font-weight: 700; }
+.l-campo { fill: var(--creme); stroke: var(--creme-apagado); }
+.l-ok circle { fill: var(--foco); }
+.l-ok path { fill: none; stroke: var(--roxo-escuro); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.l-chat { fill: var(--roxo-escuro); }
+.l-chat-texto { fill: var(--creme-forte); }
+.l-conectar { fill: var(--creme); }
+.l-conectar-texto { fill: var(--roxo-escuro); font-weight: 700; }
+.l-seta { fill: var(--roxo-escuro); stroke: var(--creme-forte); stroke-width: 1.4; stroke-linejoin: round; }
+/* A historinha, em 8 segundos: clica em Conectar, a janela abre, entra, fica pronto. */
+.l-cena-janela, .l-ok { opacity: 0; }
+.login-tela .l-cena-janela { animation: l-janela 8s infinite; }
+.login-tela .l-ok { animation: l-ok 8s infinite; }
+.login-tela .l-cursor { animation: l-cursor 8s infinite; }
+.login-tela .l-botao-entrar { animation: l-aperta 8s infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes l-janela { 0%, 22% { opacity: 0; transform: translateY(14px); } 28%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes l-ok { 0%, 66% { opacity: 0; } 72%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes l-cursor {
+  0% { transform: translate(250px, 260px); }
+  14%, 20% { transform: translate(118px, 292px); }
+  40% { transform: translate(118px, 292px); }
+  52%, 62% { transform: translate(322px, 240px); }
+  100% { transform: translate(322px, 240px); }
+}
+@keyframes l-aperta { 0%, 56% { transform: none; } 58% { transform: scale(0.94); } 61%, 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .login-tela .l-cena-janela, .login-tela .l-ok { animation: none; opacity: 1; }
+  .login-tela .l-cursor, .login-tela .l-botao-entrar { animation: none; }
+  .login-tela .l-cursor { display: none; }
+}
+.porque {
+  margin: 20px 0 0; padding: 16px 18px; border-radius: 14px;
+  border: 2px dashed rgba(236, 223, 196, 0.45); color: var(--creme-forte); font-size: 17px;
+}
+.porque strong { color: var(--foco); }
+
+/* Passo 3: pedidos prontos para copiar. */
+.pedidos { display: grid; gap: 10px; }
+.pedidos .comando { background: var(--roxo-escuro); }
+.pedidos .comando code { white-space: normal; font-family: inherit; font-size: 16px; }
+
+/* O cérebro da Sofia. */
+.cerebro-secao { margin-top: 72px; padding: 28px 20px 24px; border-radius: 22px; background: var(--roxo-escuro); }
+.cerebro-secao h2 { margin: 6px 0 6px; font-family: "Federo", Georgia, serif; font-weight: 400; font-size: clamp(28px, 6vw, 38px); color: var(--creme-forte); }
+.cerebro-secao > p { margin: 0 0 8px; }
+.cerebro { margin: 8px 0 0; }
+.cerebro-tela { display: block; width: 100%; height: auto; max-width: 620px; margin: 0 auto; }
+.cerebro-metade circle { fill: #7a3360; }
+.cerebro-dobras path { fill: none; stroke: var(--roxo-escuro); stroke-opacity: 0.45; stroke-width: 3; stroke-linecap: round; }
+.cerebro-linhas line { stroke-width: 2; stroke-linecap: round; }
+.cerebro-linhas .c-sabe { stroke: var(--creme); stroke-opacity: 0.55; }
+.cerebro-linhas .c-aprende { stroke: var(--creme); stroke-opacity: 0.12; transition: stroke-opacity 0.5s, stroke 0.5s; }
+.cerebro-linhas .c-aprende.aceso { stroke: var(--foco); stroke-opacity: 0.8; }
+.c-no { fill: var(--creme-forte); }
+.c-sabe .c-halo { animation: c-pisca 3s ease-in-out infinite; animation-delay: var(--atraso); }
+.c-aprende .c-no { fill: var(--roxo-escuro); stroke: var(--creme-apagado); stroke-width: 1.5; transition: fill 0.4s, stroke 0.4s; }
+.c-aprende .c-halo { opacity: 0; transition: opacity 0.4s; }
+.c-aprende.aceso .c-no { fill: var(--foco); stroke: var(--foco); }
+.c-aprende.aceso .c-halo { opacity: 1; }
+@keyframes c-pisca { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+.c-faisca { fill: var(--foco); opacity: 0; transition: none; }
+.c-faisca.voando { opacity: 1; transform: translate(var(--dx), var(--dy)); transition: transform 0.6s cubic-bezier(.4, 0, .6, 1), opacity 0.6s; }
+@media (prefers-reduced-motion: reduce) { .c-sabe .c-halo { animation: none; opacity: 0.6; } }
+.lados { display: grid; gap: 14px; margin-top: 14px; }
+@media (min-width: 640px) { .lados { grid-template-columns: 1fr 1fr; } }
+.lado { padding: 16px 18px; border-radius: 14px; background: var(--roxo); }
+.lado h3 { margin: 0 0 6px; font-size: 18px; color: var(--creme-forte); display: flex; align-items: center; gap: 10px; }
+.lado h3::before { content: ""; flex: none; width: 14px; height: 14px; border-radius: 50%; }
+.lado-sabe h3::before { background: var(--creme-forte); box-shadow: 0 0 10px var(--creme-forte); }
+.lado-aprende h3::before { background: var(--foco); box-shadow: 0 0 10px var(--foco); }
+.lado p { margin: 0; font-size: 16px; color: var(--creme); }
+
+.ajuda-titulo { margin-top: 48px; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.nota-topo { margin: -8px 0 16px; color: var(--creme-apagado); font-size: 16px; }
+.l-cadeado-arco { stroke: var(--roxo); stroke-width: 1.6; }
