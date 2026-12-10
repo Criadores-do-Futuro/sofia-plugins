@@ -1,7 +1,7 @@
 {
   "name": "sofia-br",
   "description": "Writes, reviews and critiques short-form video scripts in Brazilian Portuguese using Sofia’s creator method: formats, script structures, hooks and plain-language rules. Analyzes reference videos and transcripts without inventing images, speech or metrics, and learns the creator’s voice. Read-only tools look up the method and flag points to review in a finished script. Frame-by-frame video prep needs FFmpeg. Sofia never posts or publishes anything.",
-  "version": "4.0.2",
+  "version": "4.1.0",
   "author": {
     "name": "Action Criação Digital Ltda"
   },
@@ -15,6 +15,7 @@
     "roteiro"
   ],
   "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Sofia",
     "shortDescription": "Portuguese short video scripts",

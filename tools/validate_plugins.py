@@ -36,13 +36,14 @@ URL_FIELDS = ("websiteURL", "supportURL", "privacyPolicyURL", "termsOfServiceURL
 # Manifesto agent-plugins (listagem do Codex) fica fora da pasta do plugin:
 # o diretório da Anthropic avisa quando o encontra dentro do pacote.
 LISTINGS = ROOT / "listings"
-# MCP portátil de cada Sofia (listings/<nome>.mcp.json). Ele entra só no pacote da OpenAI, que
-# desde 11/2026 não aceita plugin só de skills; o pacote do Claude continua só com texto.
+# MCP portátil de cada Sofia (listings/<nome>.mcp.json), no pacote da OpenAI. No Claude e no Codex,
+# o mesmo endereço vem de plugins/<nome>/.mcp.json. Desde 12/2026 o MCP pede login (OAuth, janela em
+# sofia.academiacriadoresdofuturo.com.br/entrar) e libera as habilidades pela conta da pessoa.
 MCP_SCHEMA = json.loads((ROOT / "tools/schemas/mcp.schema.json").read_text())
 # As ferramentas que o MCP da Sofia expõe (repositório desafiocdf: /sofia-english/mcp no host da
 # plataforma; /mcp nos subdomínios sofia. e sofia-latam.). Os casos de teste da revisão da OpenAI
 # só podem citar estas.
-MCP_TOOLS = {"list_method_pieces", "read_method_piece", "check_script"}
+MCP_TOOLS = {"sofia_access", "list_method_pieces", "read_method_piece", "check_script"}
 # Regras que o check_script aplica, lidas de skills/<nome>/references/checks.json.
 CHECK_KINDS = {"phrase", "regex"}
 CHECK_ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
@@ -74,8 +75,8 @@ def mcp_issues(name: str, review: dict) -> list[str]:
         if not str(server.get("url", "")).startswith("https://"):
             issues.append(f"{key}: o endereço precisa ser https")
         # O mcp.json do Agent Plugins 1.0.0 é fechado: um bloco extensions.com.openai.auth no
-        # servidor o torna inválido e um cliente estrito desliga o servidor. O MCP da Sofia não tem
-        # login; a conexão sem autenticação se escolhe no portal.
+        # servidor o torna inválido e um cliente estrito desliga o servidor. O login (OAuth com
+        # registro dinâmico) se descobre pelo 401 do servidor e se escolhe no portal.
     for forbidden in ("test_credentials", "reviewer_instructions"):
         if forbidden in review:
             issues.append(f"O ZIP recusa {forbidden}: isso vai no formulário seguro do portal")
