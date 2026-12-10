@@ -22,7 +22,7 @@ from validate_plugins import (CLAUDE_ICON, LISTINGS, MCP_SCHEMA, NAMES, OPENAI_I
                               mcp_config, validate_all, validate_plugin)
 
 # O que fica fora do pacote da OpenAI, no primeiro nível da pasta do plugin.
-OPENAI_SKIP = {".claude-plugin", ".codex-plugin", "agents", ".gitignore"}
+OPENAI_SKIP = {".claude-plugin", ".codex-plugin", "agents", ".gitignore", ".mcp.json"}
 
 
 def _sha(path: Path) -> str:
