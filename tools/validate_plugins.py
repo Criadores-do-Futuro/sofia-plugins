@@ -38,7 +38,7 @@ URL_FIELDS = ("websiteURL", "supportURL", "privacyPolicyURL", "termsOfServiceURL
 LISTINGS = ROOT / "listings"
 # MCP portátil de cada Sofia (listings/<nome>.mcp.json), no pacote da OpenAI. No Claude e no Codex,
 # o mesmo endereço vem de plugins/<nome>/.mcp.json. Desde 12/2026 o MCP pede login (OAuth, janela em
-# sofia.academiacriadoresdofuturo.com.br/entrar) e libera as habilidades pela conta da pessoa.
+# plataforma.academiacriadoresdofuturo.com.br/entrar) e libera as habilidades pela conta da pessoa.
 MCP_SCHEMA = json.loads((ROOT / "tools/schemas/mcp.schema.json").read_text())
 # As ferramentas que o MCP da Sofia expõe (repositório desafiocdf: /sofia-english/mcp no host da
 # plataforma; /mcp nos subdomínios sofia. e sofia-latam.). Os casos de teste da revisão da OpenAI

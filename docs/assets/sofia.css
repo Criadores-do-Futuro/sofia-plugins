@@ -137,3 +137,28 @@
 /* Número dos passos pendurado à esquerda: a segunda linha começa embaixo do texto, não do número. */
 .passos li { position: relative; padding-left: 36px; }
 .passos li::before { position: absolute; left: 0; top: 0; margin: 0; }
+
+/* O que funciona onde: um cartão por app, com o selo de funciona ou ainda não. */
+.onde { margin-top: 64px; }
+.onde h2 { margin: 6px 0 6px; font-family: "Federo", Georgia, serif; font-weight: 400; font-size: clamp(28px, 6vw, 36px); color: var(--creme-forte); }
+.onde > p { margin: 0 0 18px; }
+.onde-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.onde-item { background: var(--roxo-escuro); border-radius: 16px; padding: 14px 16px; display: grid; gap: 10px; }
+@media (min-width: 760px) { .onde-item { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); align-items: center; } }
+.onde-app { display: flex; align-items: center; gap: 12px; }
+.onde-app > span:nth-child(2) { flex: 1; min-width: 0; }
+.onde-app strong { display: block; color: var(--creme-forte); font-size: 17px; line-height: 1.25; }
+.onde-app small { display: block; color: var(--creme-apagado); font-size: 14px; }
+.onde-icone {
+  flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+  background: var(--creme); color: var(--roxo-escuro);
+}
+.onde-selo { flex: none; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.onde-selo.sim { background: var(--foco); color: var(--roxo-escuro); }
+.onde-selo.nao { border: 1.5px solid var(--creme-apagado); color: var(--creme-apagado); }
+.onde-como { margin: 0; display: grid; gap: 6px; }
+@media (min-width: 520px) { .onde-como { grid-template-columns: 1fr 1fr; gap: 14px; } }
+.onde-como dt { font-size: 13px; color: var(--creme-apagado); }
+.onde-como dd { margin: 0; font-size: 15px; color: var(--creme-forte); }
+.onde-item.fora { background: transparent; border: 1.5px dashed rgba(236, 223, 196, 0.35); }
+.onde-item.fora .onde-icone { background: transparent; color: var(--creme-apagado); border: 1.5px solid rgba(236, 223, 196, 0.35); }

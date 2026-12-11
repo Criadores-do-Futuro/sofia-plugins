@@ -2,7 +2,7 @@
   "mcpServers": {
     "sofia": {
       "type": "http",
-      "url": "https://sofia.academiacriadoresdofuturo.com.br/mcp"
+      "url": "https://plataforma.academiacriadoresdofuturo.com.br/sofia/mcp"
     }
   }
 }
