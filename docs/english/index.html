@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Federo&family=Silkscreen&display=swap">
   <link rel="stylesheet" href="../assets/estilo.css">
   <link rel="stylesheet" href="../assets/sofia.css">
+  <link rel="stylesheet" href="../assets/facil.css">
 </head>
 <body>
   <picture class="banner">
@@ -22,85 +23,64 @@
     <img src="../assets/banner-desktop.webp" alt="Academia Criadores do Futuro" width="1600" height="604">
   </picture>
 
-  <main class="largo">
+  <main class="facil">
     <span class="etiqueta">Sofia · English</span>
     <h1>Install Sofia</h1>
-    <p class="frase">The script mentor for short-form video. She works inside the Claude or ChatGPT you already use.</p>
-    <p class="nota-topo">It takes about 2 minutes. You don't need to know anything about computers.</p>
-    <p class="ja-tem">Already have Sofia installed? <a href="#atualizar">Update in 1 minute ↓</a></p>
-    <ol class="trilha">
-      <li><a href="#passo-1"><b>1</b>Install</a></li>
-      <li><a href="#passo-2"><b>2</b>Sign in</a></li>
-      <li><a href="#passo-3"><b>3</b>Ask</a></li>
-    </ol>
+    <p class="frase">The script mentor for short videos. She lives inside Claude or ChatGPT. <strong>3 steps, about 2 minutes.</strong></p>
+    <a class="f-ja" href="#atualizar"><span class="f-ja-icone" aria-hidden="true">↻</span><span><b>I already have Sofia</b><small>I want to update or reinstall</small></span><span aria-hidden="true">↓</span></a>
 
-    <section class="precisa">
-      <h2>Before you start, have these ready</h2>
-      <ul>
-        <li>A computer with the <a href="https://claude.ai/download" target="_blank" rel="noopener noreferrer">Claude</a> or <a href="https://chatgpt.com/download" target="_blank" rel="noopener noreferrer">ChatGPT</a> app. If you don't have it yet, click the name to download it.</li>
-        <li>The email you used to buy from Academia Criadores do Futuro (or the Google account with that email).</li>
-        <li>That's all.</li>
-      </ul>
+    <section class="f-passo" id="passo-1">
+      <h2 class="f-titulo"><span class="f-num" aria-hidden="true">1</span><span>Which one do you use?</span></h2>
+      <p>Tap yours. You'll only see what you need.</p>
+      <div class="f-apps" role="group" aria-label="Which one do you use?">
+        <button class="f-app" type="button" data-app="claude" aria-pressed="false"><span class="f-app-logo"><img src="../assets/logo-claude.svg" alt="" width="40" height="40"></span><span class="f-app-txt"><small>I use</small><b>Claude</b></span><span class="f-app-ok" aria-hidden="true">✓</span></button>
+        <button class="f-app" type="button" data-app="chatgpt" aria-pressed="false"><span class="f-app-logo"><img src="../assets/logo-openai.svg" alt="" width="40" height="40"></span><span class="f-app-txt"><small>I use</small><b>ChatGPT</b></span><span class="f-app-ok" aria-hidden="true">✓</span></button>
+      </div>
+      <p class="f-dica">Don't have either? Download <a href="https://claude.ai/download" target="_blank" rel="noopener noreferrer">Claude</a> or <a href="https://chatgpt.com/download" target="_blank" rel="noopener noreferrer">ChatGPT</a> on your computer.</p>
+      <p class="f-dica f-celular"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> <span>Sofia works on a <strong>computer</strong>. Not on phones yet.</span></p>
     </section>
 
-    <section class="passo" id="passo-1">
-      <div class="passo-topo"><span class="passo-num" aria-hidden="true">1</span><h2><span class="sr">Step 1: </span>Install Sofia</h2></div>
-      <p>Click the button for the app you use. It opens the app with everything filled in. Then just click where the animation shows.</p>
-
-    <p class="escolha">Choose where to install</p>
-    <div class="apps">
-      <section class="app" aria-labelledby="app-claude">
-        <div class="app-topo">
-          <span class="app-logo"><img src="../assets/logo-claude.svg" alt="" width="30" height="30"></span>
-          <h2 class="app-nome" id="app-claude">Claude</h2>
-        </div>
-        <a class="botao" href="https://claude.ai/desktop/customize/plugins/new?marketplace=Criadores-do-Futuro/sofia-plugins&amp;plugin=sofia-english" target="_blank" rel="noopener noreferrer" data-copiar="Criadores-do-Futuro/sofia-plugins" data-aviso="aviso-claude" data-guia="claude">In the app</a>
-        <a class="botao secundario" href="https://claude.ai/customize/plugins/new?marketplace=Criadores-do-Futuro/sofia-plugins&amp;plugin=sofia-english" target="_blank" rel="noopener noreferrer" data-copiar="Criadores-do-Futuro/sofia-plugins" data-aviso="aviso-claude" data-guia="claude">In the browser</a>
-        <p class="copiado-aviso" id="aviso-claude" role="status" data-texto="Address copied. If the field opens empty, just paste it."></p>
-        <figure class="guia" data-guia="claude"
+    <section class="f-passo" id="passo-2">
+      <h2 class="f-titulo"><span class="f-num" aria-hidden="true">2</span><span>Install</span></h2>
+      <p class="f-vazio" data-so-sem-app>First pick your app in step 1, up above.</p>
+      <div class="f-trilho" data-mostrar="claude">
+        <a class="f-grande" href="https://claude.ai/desktop/customize/plugins/new?marketplace=Criadores-do-Futuro/sofia-plugins&amp;plugin=sofia-english" target="_blank" rel="noopener noreferrer" data-copiar="Criadores-do-Futuro/sofia-plugins" data-aviso="aviso-claude" data-guia="claude"><span class="f-grande-logo"><img src="../assets/logo-claude.svg" alt="" width="40" height="40"></span><span>Install in Claude</span><svg class="seta" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <p class="f-dica">Use Claude on the website, claude.ai? <a href="https://claude.ai/customize/plugins/new?marketplace=Criadores-do-Futuro/sofia-plugins&amp;plugin=sofia-english" target="_blank" rel="noopener noreferrer" data-copiar="Criadores-do-Futuro/sofia-plugins" data-aviso="aviso-claude" data-guia="claude">Click here</a>.</p>
+        <p class="copiado-aviso" id="aviso-claude" role="status" data-texto="Done, copied. If the box opens empty, just paste."></p>
+        <p class="f-depois">Claude will open. There, click these 3 buttons:</p>
+        <div class="f-ver">
+          <figure class="guia" data-guia="claude"
           data-descricao="Animation of Claude: the window opens with the address filled in; click Sync, then Sofia and Add."
           data-plugins="Plugins" data-titulo="Add marketplace" data-endereco="Criadores-do-Futuro/sofia-plugins"
           data-sync="Sync" data-cancelar="Cancel" data-adicionar="Add" data-feito="Done"
           data-legenda="This is how it looks in Claude" data-pausar="Pause" data-continuar="Resume"></figure>
-        <ol class="passos" data-guia-passos="claude">
-          <li>Click <strong>Sync</strong></li>
-          <li>Click <strong>Sofia</strong></li>
-          <li>Click <strong>Add</strong></li>
-        </ol>
-        <p class="depois">The address, if the field opens empty:</p>
-        <div class="comando"><code>Criadores-do-Futuro/sofia-plugins</code><button class="copiar" type="button" data-copiado="Copied">Copy</button></div>
-      </section>
-
-      <section class="app" aria-labelledby="app-chatgpt">
-        <div class="app-topo">
-          <span class="app-logo"><img src="../assets/logo-openai.svg" alt="" width="30" height="30"></span>
-          <h2 class="app-nome" id="app-chatgpt">ChatGPT</h2>
+          <ol class="f-lista" data-guia-passos="claude"><li><strong>Sync</strong></li><li><strong>Sofia</strong></li><li><strong>Add</strong></li></ol>
         </div>
-        <a class="botao" href="codex://plugins/install/sofia-english?marketplace=sofia-plugins" data-copiar="Criadores-do-Futuro/sofia-plugins" data-aviso="aviso-chatgpt" data-guia="chatgpt">Copy and open ChatGPT</a>
-        <p class="copiado-aviso" id="aviso-chatgpt" role="status" data-texto="Address copied. Now follow the steps below."></p>
-        <figure class="guia" data-guia="chatgpt"
+        <p class="f-dica">Empty box? Copy this and paste it there:</p>
+        <div class="comando"><code>Criadores-do-Futuro/sofia-plugins</code><button class="copiar" type="button" data-copiado="Copied">Copy</button></div>
+      </div>
+      <div class="f-trilho" data-mostrar="chatgpt">
+        <a class="f-grande" href="codex://plugins/install/sofia-english?marketplace=sofia-plugins" data-copiar="Criadores-do-Futuro/sofia-plugins" data-aviso="aviso-chatgpt" data-guia="chatgpt"><span class="f-grande-logo"><img src="../assets/logo-openai.svg" alt="" width="40" height="40"></span><span>Install in ChatGPT</span><svg class="seta" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <p class="copiado-aviso" id="aviso-chatgpt" role="status" data-texto="Done, we copied the address. Now follow the steps below."></p>
+        <p class="f-depois">ChatGPT will open. There, do this:</p>
+        <div class="f-ver">
+          <figure class="guia" data-guia="chatgpt"
           data-descricao="Animation of the ChatGPT app: click Plugins, then Add and Add a marketplace, paste the address into Source, click Add marketplace and, on Sofia, Install plugin."
           data-plugins="Plugins" data-adicionar="Add" data-criar="Create plugin" data-item="Add a marketplace"
           data-titulo="Add plugin marketplace" data-origem="Source" data-endereco="Criadores-do-Futuro/sofia-plugins"
           data-colar="Paste" data-enviar="Add marketplace" data-cancelar="Cancel" data-instalar="Install plugin" data-instalado="Installed"
           data-legenda="This is how it looks in the ChatGPT app" data-pausar="Pause" data-continuar="Resume"></figure>
-        <ol class="passos" data-guia-passos="chatgpt">
-          <li>Click <strong>Plugins</strong>, in the sidebar</li>
-          <li>Click <strong>Add</strong>, then <strong>Add a marketplace</strong></li>
-          <li>In <strong>Source</strong>, paste the address and click <strong>Add marketplace</strong></li>
-          <li>On <strong>Sofia</strong>, click <strong>Install plugin</strong></li>
-        </ol>
-        <p class="depois">The address, if you need to copy it again:</p>
+          <ol class="f-lista" data-guia-passos="chatgpt"><li>Click <strong>Plugins</strong> in the side menu</li><li>Click <strong>Add</strong>, then <strong>Add a marketplace</strong></li><li>In <strong>Source</strong>, paste (Ctrl+V) and click <strong>Add marketplace</strong></li><li>On <strong>Sofia</strong>, click <strong>Install plugin</strong></li></ol>
+        </div>
+        <p class="f-dica">Empty box? Copy this and paste it there:</p>
         <div class="comando"><code>Criadores-do-Futuro/sofia-plugins</code><button class="copiar" type="button" data-copiado="Copied">Copy</button></div>
-        <p class="depois">Works in the ChatGPT desktop app. <a href="https://chatgpt.com/download" target="_blank" rel="noopener noreferrer">Download the app</a></p>
-      </section>
-    </div>
+      </div>
     </section>
 
-    <section class="passo" id="passo-2">
-      <div class="passo-topo"><span class="passo-num" aria-hidden="true">2</span><h2><span class="sr">Step 2: </span>Sign in to your account</h2></div>
-      <p>In your first chat with Sofia, a <strong>Connect</strong> button shows up. Like this:</p>
-      <div class="login">
+    <section class="f-passo" id="passo-3">
+      <h2 class="f-titulo"><span class="f-num" aria-hidden="true">3</span><span>Sign in</span></h2>
+      <p>Start a new chat with Sofia. She will show a <strong>Connect</strong> button.</p>
+      <div class="f-ver">
         <svg class="login-tela" viewBox="0 0 480 340" role="img" aria-label="Animation: in the chat, click Connect; the Academia window opens; sign in; Sofia is unlocked.">
           <rect class="l-chat" x="10" y="30" width="300" height="290" rx="16"/>
           <text class="l-texto l-chat-texto l-titulo" x="34" y="68" font-size="20">Sofia</text>
@@ -137,86 +117,31 @@
           </g>
           <g class="l-cursor"><path class="l-seta" d="M0 0v22l6-6 5 10 4-2-5-10h8z"/></g>
         </svg>
-        <ol class="passos">
-          <li>Click <strong>Connect</strong>.</li>
-          <li>A window from the Academia opens, at <strong>plataforma.academiacriadoresdofuturo.com.br</strong>.</li>
-          <li>Sign in with <strong>Google</strong> or with the <strong>email and password</strong> from your purchase.</li>
-          <li>The window closes by itself. Done, Sofia is unlocked.</li>
-        </ol>
+        <ol class="f-lista"><li>Click <strong>Connect</strong>.</li><li>Sign in with <strong>Google</strong> or with the <strong>email and password</strong> from your purchase.</li><li>The window closes by itself. Done!</li></ol>
       </div>
-      <p class="porque"><strong>Why sign in?</strong> Signing in links Sofia to your purchase and unlocks her skills. Without it, she can only show you how to sign in. You do this only once.</p>
-      <p class="nota">No button? In Claude, open <strong>Customize › Connectors › Sofia › Connect</strong>. In ChatGPT, open <strong>Plugins › Sofia › Connect</strong>.</p>
+      <p class="f-dica">You only do this once. Use the same email as your purchase.</p>
     </section>
 
-    <section class="passo" id="passo-3">
-      <div class="passo-topo"><span class="passo-num" aria-hidden="true">3</span><h2><span class="sr">Step 3: </span>Ask for anything</h2></div>
-      <p>Open a new chat and write your own way, like you would talk to a person. A few examples to start:</p>
+    <section class="f-passo" id="passo-4">
+      <h2 class="f-titulo"><span class="f-num" aria-hidden="true">4</span><span>Talk to her</span></h2>
+      <p>Write your own way, like talking to a person. Want an idea? Copy one of these:</p>
       <div class="pedidos">
         <div class="comando"><code>Sofia, help me write a short-form video script about [your topic]</code><button class="copiar" type="button" data-copiado="Copied">Copy</button></div>
         <div class="comando"><code>Sofia, review this script and tell me what to improve: [paste the script here]</code><button class="copiar" type="button" data-copiado="Copied">Copy</button></div>
         <div class="comando"><code>Sofia, help me research my audience&#x27;s bubble</code><button class="copiar" type="button" data-copiado="Copied">Copy</button></div>
       </div>
+      <p class="f-pronto">Done! Sofia is with you.</p>
     </section>
 
-    <section class="onde" id="onde">
-      <span class="etiqueta">Where it works</span>
-      <h2>What works where</h2>
-      <p>Sofia works on a computer, inside Claude or ChatGPT. Here is how to install and sign in on each one.</p>
-      <ul class="onde-lista">
-        <li class="onde-item">
-          <div class="onde-app"><span class="onde-icone"><img src="../assets/logo-claude.svg" alt="" width="22" height="22"></span><span><strong>Claude desktop app</strong><small>Mac and Windows</small></span><span class="onde-selo sim">Works</span></div>
-          <dl class="onde-como"><div><dt>Install</dt><dd><strong>In the app</strong> button, in step 1</dd></div><div><dt>Sign in</dt><dd><strong>Connect</strong> button, in your first chat</dd></div></dl>
-        </li>
-        <li class="onde-item">
-          <div class="onde-app"><span class="onde-icone"><img src="../assets/logo-claude.svg" alt="" width="22" height="22"></span><span><strong>Claude in the browser</strong><small>claude.ai</small></span><span class="onde-selo sim">Works</span></div>
-          <dl class="onde-como"><div><dt>Install</dt><dd><strong>In the browser</strong> button, in step 1</dd></div><div><dt>Sign in</dt><dd><strong>Connect</strong> button, in your first chat</dd></div></dl>
-        </li>
-        <li class="onde-item">
-          <div class="onde-app"><span class="onde-icone"><img src="../assets/logo-openai.svg" alt="" width="22" height="22"></span><span><strong>ChatGPT desktop app</strong><small>Mac and Windows</small></span><span class="onde-selo sim">Works</span></div>
-          <dl class="onde-como"><div><dt>Install</dt><dd><strong>Copy and open ChatGPT</strong> button</dd></div><div><dt>Sign in</dt><dd><strong>Plugins › Sofia › Connect</strong>. If it doesn’t open: <strong>codex mcp login sofia</strong> in Terminal</dd></div></dl>
-        </li>
-        <li class="onde-item">
-          <div class="onde-app"><span class="onde-icone"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 9l3 3-3 3M11 15h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Claude Code</strong><small>in the terminal</small></span><span class="onde-selo sim">Works</span></div>
-          <dl class="onde-como"><div><dt>Install</dt><dd>Commands under <strong>If something goes wrong</strong></dd></div><div><dt>Sign in</dt><dd>Type <strong>/mcp</strong> and pick <strong>sofia</strong></dd></div></dl>
-        </li>
-        <li class="onde-item">
-          <div class="onde-app"><span class="onde-icone"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 9l3 3-3 3M11 15h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Codex</strong><small>in the terminal</small></span><span class="onde-selo sim">Works</span></div>
-          <dl class="onde-como"><div><dt>Install</dt><dd>Commands under <strong>If something goes wrong</strong></dd></div><div><dt>Sign in</dt><dd><strong>codex mcp login sofia</strong></dd></div></dl>
-        </li>
-        <li class="onde-item fora">
-          <div class="onde-app"><span class="onde-icone"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span><strong>Phone</strong><small>Claude or ChatGPT</small></span><span class="onde-selo nao">Not yet</span></div>
-          <dl class="onde-como"><div><dt>Install</dt><dd>Installing is only from a computer</dd></div><div><dt>Sign in</dt><dd>—</dd></div></dl>
-        </li>
-        <li class="onde-item">
-          <div class="onde-app"><span class="onde-icone"><img src="../assets/logo-openai.svg" alt="" width="22" height="22"></span><span><strong>ChatGPT in the browser</strong><small>chatgpt.com, developer mode</small></span><span class="onde-selo talvez">Depends</span></div>
-          <dl class="onde-como"><div><dt>Install</dt><dd><strong>Settings › Apps &amp; Connectors › Create</strong>, with the address below</dd></div><div><dt>Sign in</dt><dd>Choose <strong>OAuth</strong> and sign in with your Academy account</dd></div></dl>
-        </li>
-      </ul>
-      <p class="onde-url">Address for ChatGPT on the web</p>
-      <div class="comando"><code>https://plataforma.academiacriadoresdofuturo.com.br/sofia-english/mcp</code><button class="copiar" type="button" data-copiado="Copied">Copy</button></div>
-    </section>
-
-    <section class="atual" id="atualizar">
-      <span class="etiqueta">Already have Sofia?</span>
-      <h2>Update or reinstall in 1 minute</h2>
-      <p>For anyone who installed an old version, whose Sofia stopped signing in, or who just wants to reinstall. Pick the app you use:</p>
-      <div class="atual-item">
-        <h3>Claude, in the app and the browser</h3>
-        <p>In <strong>Customize › Plugins</strong>, click <strong>Check for updates</strong>. If nothing changes, remove Sofia and click a button below to install it again:</p>
-        <div class="atual-botoes"><a class="botao" href="https://claude.ai/desktop/customize/plugins/new?marketplace=Criadores-do-Futuro/sofia-plugins&amp;plugin=sofia-english" target="_blank" rel="noopener noreferrer">Reinstall in the app</a><a class="botao secundario" href="https://claude.ai/customize/plugins/new?marketplace=Criadores-do-Futuro/sofia-plugins&amp;plugin=sofia-english" target="_blank" rel="noopener noreferrer">In the browser</a></div>
+    <section class="f-caixa" id="atualizar">
+      <h2>Update or reinstall</h2>
+      <p>For an old version, or when Sofia stopped signing in. Click the button for your app:</p>
+      <div class="f-at-botoes">
+        <a class="f-grande f-medio" href="https://claude.ai/desktop/customize/plugins/new?marketplace=Criadores-do-Futuro/sofia-plugins&amp;plugin=sofia-english" target="_blank" rel="noopener noreferrer"><span class="f-grande-logo"><img src="../assets/logo-claude.svg" alt="" width="40" height="40"></span><span>Reinstall in Claude</span><svg class="seta" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="f-grande f-medio" href="codex://plugins/install/sofia-english?marketplace=sofia-plugins"><span class="f-grande-logo"><img src="../assets/logo-openai.svg" alt="" width="40" height="40"></span><span>Reinstall in ChatGPT</span><svg class="seta" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
-      <div class="atual-item">
-        <h3>Claude Code</h3>
-        <p>Paste this command in Terminal (on Windows, in PowerShell) and press Enter:</p>
-        <div class="comando"><code>claude plugin marketplace update sofia-plugins; claude plugin update sofia-english@sofia-plugins</code><button class="copiar" type="button" data-copiado="Copied">Copy</button></div>
-      </div>
-      <div class="atual-item">
-        <h3>ChatGPT app and Codex</h3>
-        <p>Click the button to install it again on top. If it doesn't open, paste this command in Terminal (on Windows, in PowerShell):</p>
-        <div class="atual-botoes"><a class="botao" href="codex://plugins/install/sofia-english?marketplace=sofia-plugins">Reinstall in ChatGPT</a></div>
-        <div class="comando"><code>codex plugin marketplace upgrade sofia-plugins; codex plugin add sofia-english@sofia-plugins</code><button class="copiar" type="button" data-copiado="Copied">Copy</button></div>
-      </div>
-      <p class="atual-fim">Then start a new chat and click <strong>Connect</strong>. So you never have to do this again, turn on <strong>Sync automatically</strong> in Customize › Plugins.</p>
+      <p class="f-dica">Use Claude on the website, claude.ai? <a href="https://claude.ai/customize/plugins/new?marketplace=Criadores-do-Futuro/sofia-plugins&amp;plugin=sofia-english" target="_blank" rel="noopener noreferrer">Click here</a>.</p>
+      <p>Then start a new chat and click <strong>Connect</strong>.</p>
     </section>
 
     <section class="cerebro-secao">
@@ -230,23 +155,33 @@
       </div>
     </section>
 
-    <details>
-      <summary>If something goes wrong</summary>
-
-      <h2>When signing in</h2><p>If the window says it couldn't find your purchase, sign in with the same email you used to buy. If Sofia ever asks you to sign in again, just click Connect again.</p>
-
-      <h2>In Claude, from the menu</h2>
-      <p>Open Customize › Plugins, click Add and choose Add marketplace. Paste the address below and click Sync. Then click Sofia and Add.</p>
-      <div class="comando"><code>Criadores-do-Futuro/sofia-plugins</code><button class="copiar" type="button" data-copiado="Copied">Copy</button></div>
-
-      <h2>In Claude Code (terminal)</h2>
-      <div class="comando"><code>claude plugin marketplace add Criadores-do-Futuro/sofia-plugins</code><button class="copiar" type="button" data-copiado="Copied">Copy</button></div>
-      <div class="comando"><code>claude plugin install sofia-english@sofia-plugins</code><button class="copiar" type="button" data-copiado="Copied">Copy</button></div>
-
-      <h2>In Codex (terminal)</h2>
-      <div class="comando"><code>codex plugin marketplace add Criadores-do-Futuro/sofia-plugins</code><button class="copiar" type="button" data-copiado="Copied">Copy</button></div>
-      <div class="comando"><code>codex plugin add sofia-english@sofia-plugins</code><button class="copiar" type="button" data-copiado="Copied">Copy</button></div>
-    </details>
+    <section class="f-ajuda">
+      <details>
+        <summary>Something went wrong?</summary>
+        <h3>When signing in</h3><p>If the window says it couldn't find your purchase, sign in with the same email you used to buy. If Sofia ever asks you to sign in again, just click Connect again.</p>
+        <p>No Connect button? In Claude, open <strong>Customize › Connectors › Sofia › Connect</strong>. In ChatGPT, open <strong>Plugins › Sofia › Connect</strong>.</p>
+        <h3>Install from the Claude menu</h3><p>Open <strong>Customize › Plugins</strong>, click <strong>Add</strong> and <strong>Add marketplace</strong>. Paste the address below and click <strong>Sync</strong>. Then click <strong>Sofia</strong> and <strong>Add</strong>.</p>
+        <div class="comando"><code>Criadores-do-Futuro/sofia-plugins</code><button class="copiar" type="button" data-copiado="Copied">Copy</button></div>
+      </details>
+      <details>
+        <summary>If you use the terminal (Claude Code or Codex)</summary>
+        <h3>Claude Code · Install</h3>
+        <div class="comando"><code>claude plugin marketplace add Criadores-do-Futuro/sofia-plugins</code><button class="copiar" type="button" data-copiado="Copied">Copy</button></div>
+        <div class="comando"><code>claude plugin install sofia-english@sofia-plugins</code><button class="copiar" type="button" data-copiado="Copied">Copy</button></div>
+        <h3>Claude Code · Update</h3>
+        <div class="comando"><code>claude plugin marketplace update sofia-plugins; claude plugin update sofia-english@sofia-plugins</code><button class="copiar" type="button" data-copiado="Copied">Copy</button></div>
+        <h3>Codex · Install</h3>
+        <div class="comando"><code>codex plugin marketplace add Criadores-do-Futuro/sofia-plugins</code><button class="copiar" type="button" data-copiado="Copied">Copy</button></div>
+        <div class="comando"><code>codex plugin add sofia-english@sofia-plugins</code><button class="copiar" type="button" data-copiado="Copied">Copy</button></div>
+        <h3>Codex · Update</h3>
+        <div class="comando"><code>codex plugin marketplace upgrade sofia-plugins; codex plugin add sofia-english@sofia-plugins</code><button class="copiar" type="button" data-copiado="Copied">Copy</button></div>
+      </details>
+      <details id="onde">
+        <summary>Where Sofia works</summary>
+        <ul class="onde-lista"><li class="onde-item"><div class="onde-app"><span class="onde-icone"><img src="../assets/logo-claude.svg" alt="" width="22" height="22"></span><span><strong>Claude desktop app</strong><small>Mac and Windows</small></span><span class="onde-selo sim">Works</span></div><dl class="onde-como"><div><dt>Install</dt><dd><strong>In the app</strong> button, in step 1</dd></div><div><dt>Sign in</dt><dd><strong>Connect</strong> button, in your first chat</dd></div></dl></li><li class="onde-item"><div class="onde-app"><span class="onde-icone"><img src="../assets/logo-claude.svg" alt="" width="22" height="22"></span><span><strong>Claude in the browser</strong><small>claude.ai</small></span><span class="onde-selo sim">Works</span></div><dl class="onde-como"><div><dt>Install</dt><dd><strong>In the browser</strong> button, in step 1</dd></div><div><dt>Sign in</dt><dd><strong>Connect</strong> button, in your first chat</dd></div></dl></li><li class="onde-item"><div class="onde-app"><span class="onde-icone"><img src="../assets/logo-openai.svg" alt="" width="22" height="22"></span><span><strong>ChatGPT desktop app</strong><small>Mac and Windows</small></span><span class="onde-selo sim">Works</span></div><dl class="onde-como"><div><dt>Install</dt><dd><strong>Copy and open ChatGPT</strong> button</dd></div><div><dt>Sign in</dt><dd><strong>Plugins › Sofia › Connect</strong>. If it doesn’t open: <strong>codex mcp login sofia</strong> in Terminal</dd></div></dl></li><li class="onde-item"><div class="onde-app"><span class="onde-icone"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 9l3 3-3 3M11 15h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Claude Code</strong><small>in the terminal</small></span><span class="onde-selo sim">Works</span></div><dl class="onde-como"><div><dt>Install</dt><dd>Commands under <strong>If something goes wrong</strong></dd></div><div><dt>Sign in</dt><dd>Type <strong>/mcp</strong> and pick <strong>sofia</strong></dd></div></dl></li><li class="onde-item"><div class="onde-app"><span class="onde-icone"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 9l3 3-3 3M11 15h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Codex</strong><small>in the terminal</small></span><span class="onde-selo sim">Works</span></div><dl class="onde-como"><div><dt>Install</dt><dd>Commands under <strong>If something goes wrong</strong></dd></div><div><dt>Sign in</dt><dd><strong>codex mcp login sofia</strong></dd></div></dl></li><li class="onde-item fora"><div class="onde-app"><span class="onde-icone"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span><strong>Phone</strong><small>Claude or ChatGPT</small></span><span class="onde-selo nao">Not yet</span></div><dl class="onde-como"><div><dt>Install</dt><dd>Installing is only from a computer</dd></div><div><dt>Sign in</dt><dd>—</dd></div></dl></li><li class="onde-item"><div class="onde-app"><span class="onde-icone"><img src="../assets/logo-openai.svg" alt="" width="22" height="22"></span><span><strong>ChatGPT in the browser</strong><small>chatgpt.com, developer mode</small></span><span class="onde-selo talvez">Depends</span></div><dl class="onde-como"><div><dt>Install</dt><dd><strong>Settings › Apps &amp; Connectors › Create</strong>, with the address below</dd></div><div><dt>Sign in</dt><dd>Choose <strong>OAuth</strong> and sign in with your Academy account</dd></div></dl></li></ul>
+        <p class="onde-url">Address for ChatGPT on the web</p><div class="comando"><code>https://plataforma.academiacriadoresdofuturo.com.br/sofia-english/mcp</code><button class="copiar" type="button" data-copiado="Copied">Copy</button></div>
+      </details>
+    </section>
   </main>
 
   <footer>
@@ -255,5 +190,6 @@
   <script src="../assets/copiar.js"></script>
   <script src="../assets/guia.js"></script>
   <script src="../assets/cerebro.js"></script>
+  <script src="../assets/escolha.js"></script>
 </body>
 </html>
