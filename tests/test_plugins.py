@@ -64,6 +64,20 @@ class PackageContractTests(unittest.TestCase):
                     self.assertIs(manifest["extensions"]["com.openai"]["review"]["commerce"], False)
                     servers = json.loads(archive.read("mcp.json"))["mcpServers"]
                     self.assertEqual(len(servers), 1)
+                    auth = next(iter(servers.values()))["extensions"]["com.openai"]["auth"]
+                    self.assertEqual(auth["type"], "oauth")
+                    self.assertEqual(auth["client"], {"mode": "dcr"})
+
+    def test_claude_mcp_stays_without_openai_extensions(self):
+        for name in ("sofia-br", "sofia-latam", "sofia-english"):
+            servers = json.loads((ROOT / f"plugins/{name}/.mcp.json").read_text())["mcpServers"]
+            self.assertFalse(any("extensions" in s for s in servers.values()), name)
+
+    def test_openai_auth_is_required(self):
+        from validate_plugins import openai_auth_issues
+        self.assertTrue(openai_auth_issues("sofia", {"url": "https://x/mcp"}))
+        self.assertTrue(openai_auth_issues("sofia", {"extensions": {"com.openai": {"auth": {"type": "none"}}}}))
+        self.assertTrue(openai_auth_issues("sofia", {"extensions": {"com.openai": {"auth": {"type": "oauth"}}}}))
 
     def test_submission_gate_reports_missing_listing_material(self):
         import validate_plugins
