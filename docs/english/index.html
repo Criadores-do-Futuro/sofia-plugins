@@ -27,6 +27,7 @@
     <h1>Install Sofia</h1>
     <p class="frase">The script mentor for short-form video. She works inside the Claude or ChatGPT you already use.</p>
     <p class="nota-topo">It takes about 2 minutes. You don't need to know anything about computers.</p>
+    <p class="ja-tem">Already have Sofia installed? <a href="#atualizar">Update in 1 minute ↓</a></p>
     <ol class="trilha">
       <li><a href="#passo-1"><b>1</b>Install</a></li>
       <li><a href="#passo-2"><b>2</b>Sign in</a></li>
@@ -196,25 +197,26 @@
     </section>
 
     <section class="atual" id="atualizar">
-      <span class="etiqueta">New versions</span>
-      <h2>Sofia updates herself</h2>
-      <p>Turn it on once and new versions arrive without you doing anything. If you installed before December, you need this for sign-in to work.</p>
+      <span class="etiqueta">Already have Sofia?</span>
+      <h2>Update or reinstall in 1 minute</h2>
+      <p>For anyone who installed an old version, whose Sofia stopped signing in, or who just wants to reinstall. Pick the app you use:</p>
       <div class="atual-item">
         <h3>Claude, in the app and the browser</h3>
-        <p>In <strong>Customize › Plugins</strong>, open Sofia’s marketplace and turn on <strong>Sync automatically</strong>. To check now, click <strong>Check for updates</strong>.</p>
+        <p>In <strong>Customize › Plugins</strong>, click <strong>Check for updates</strong>. If nothing changes, remove Sofia and click a button below to install it again:</p>
+        <div class="atual-botoes"><a class="botao" href="https://claude.ai/desktop/customize/plugins/new?marketplace=Criadores-do-Futuro/sofia-plugins&amp;plugin=sofia-english" target="_blank" rel="noopener noreferrer">Reinstall in the app</a><a class="botao secundario" href="https://claude.ai/customize/plugins/new?marketplace=Criadores-do-Futuro/sofia-plugins&amp;plugin=sofia-english" target="_blank" rel="noopener noreferrer">In the browser</a></div>
       </div>
       <div class="atual-item">
         <h3>Claude Code</h3>
-        <p>Type <strong>/plugin</strong>, open the <strong>Marketplaces</strong> tab, pick <strong>sofia-plugins</strong> and turn on auto-update. To update now:</p>
-        <div class="comando"><code>claude plugin marketplace update sofia-plugins</code><button class="copiar" type="button" data-copiado="Copied">Copy</button></div>
-        <div class="comando"><code>claude plugin update sofia-english@sofia-plugins</code><button class="copiar" type="button" data-copiado="Copied">Copy</button></div>
+        <p>Paste this command in Terminal (on Windows, in PowerShell) and press Enter:</p>
+        <div class="comando"><code>claude plugin marketplace update sofia-plugins; claude plugin update sofia-english@sofia-plugins</code><button class="copiar" type="button" data-copiado="Copied">Copy</button></div>
       </div>
       <div class="atual-item">
         <h3>ChatGPT app and Codex</h3>
-        <p>In ChatGPT for business or school, updates arrive on their own every day. On a personal account, update in Terminal (on Windows, in PowerShell) and start a new chat:</p>
-        <div class="comando"><code>codex plugin marketplace upgrade sofia-plugins</code><button class="copiar" type="button" data-copiado="Copied">Copy</button></div>
-        <div class="comando"><code>codex plugin add sofia-english@sofia-plugins</code><button class="copiar" type="button" data-copiado="Copied">Copy</button></div>
+        <p>Click the button to install it again on top. If it doesn't open, paste this command in Terminal (on Windows, in PowerShell):</p>
+        <div class="atual-botoes"><a class="botao" href="codex://plugins/install/sofia-english?marketplace=sofia-plugins">Reinstall in ChatGPT</a></div>
+        <div class="comando"><code>codex plugin marketplace upgrade sofia-plugins; codex plugin add sofia-english@sofia-plugins</code><button class="copiar" type="button" data-copiado="Copied">Copy</button></div>
       </div>
+      <p class="atual-fim">Then start a new chat and click <strong>Connect</strong>. So you never have to do this again, turn on <strong>Sync automatically</strong> in Customize › Plugins.</p>
     </section>
 
     <section class="cerebro-secao">

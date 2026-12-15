@@ -27,6 +27,7 @@
     <h1>Instala Sofia</h1>
     <p class="frase">La mentora de guiones para videos cortos. Funciona dentro del Claude o ChatGPT que ya usas.</p>
     <p class="nota-topo">Toma unos 2 minutos. No necesitas saber nada de computadoras.</p>
+    <p class="ja-tem">¿Ya tienes a Sofia instalada? <a href="#atualizar">Actualízala en 1 minuto ↓</a></p>
     <ol class="trilha">
       <li><a href="#passo-1"><b>1</b>Instalar</a></li>
       <li><a href="#passo-2"><b>2</b>Entrar a tu cuenta</a></li>
@@ -198,25 +199,26 @@
     </section>
 
     <section class="atual" id="atualizar">
-      <span class="etiqueta">Versiones nuevas</span>
-      <h2>Sofia se actualiza sola</h2>
-      <p>Actívalo una vez y las versiones nuevas llegan sin que hagas nada. Si instalaste antes de diciembre, lo necesitas para que funcione el inicio de sesión.</p>
+      <span class="etiqueta">¿Ya tienes a Sofia?</span>
+      <h2>Actualízala o instálala de nuevo en 1 minuto</h2>
+      <p>Sirve si instalaste una versión antigua, si Sofia dejó de entrar a tu cuenta o si solo quieres reinstalarla. Elige la app que usas:</p>
       <div class="atual-item">
         <h3>Claude, en la app y en el navegador</h3>
-        <p>En <strong>Personalizar › Plugins</strong>, abre el marketplace de Sofia y activa <strong>Sync automatically</strong>. Para buscar ahora, haz clic en <strong>Check for updates</strong>.</p>
+        <p>En <strong>Personalizar › Plugins</strong>, haz clic en <strong>Check for updates</strong>. Si sigue igual, quita a Sofia y haz clic en un botón de abajo para instalarla de nuevo:</p>
+        <div class="atual-botoes"><a class="botao" href="https://claude.ai/desktop/customize/plugins/new?marketplace=Criadores-do-Futuro/sofia-plugins&amp;plugin=sofia-latam" target="_blank" rel="noopener noreferrer">Instalar de nuevo en la app</a><a class="botao secundario" href="https://claude.ai/customize/plugins/new?marketplace=Criadores-do-Futuro/sofia-plugins&amp;plugin=sofia-latam" target="_blank" rel="noopener noreferrer">En el navegador</a></div>
       </div>
       <div class="atual-item">
         <h3>Claude Code</h3>
-        <p>Escribe <strong>/plugin</strong>, abre la pestaña <strong>Marketplaces</strong>, elige <strong>sofia-plugins</strong> y activa la actualización automática. Para actualizar ahora:</p>
-        <div class="comando"><code>claude plugin marketplace update sofia-plugins</code><button class="copiar" type="button" data-copiado="Copiado">Copiar</button></div>
-        <div class="comando"><code>claude plugin update sofia-latam@sofia-plugins</code><button class="copiar" type="button" data-copiado="Copiado">Copiar</button></div>
+        <p>Pega este comando en la Terminal (en Windows, en PowerShell) y presiona Enter:</p>
+        <div class="comando"><code>claude plugin marketplace update sofia-plugins; claude plugin update sofia-latam@sofia-plugins</code><button class="copiar" type="button" data-copiado="Copiado">Copiar</button></div>
       </div>
       <div class="atual-item">
         <h3>App de ChatGPT y Codex</h3>
-        <p>En ChatGPT de empresa o escuela, la actualización llega sola cada día. En la cuenta personal, actualiza en la Terminal (en Windows, en PowerShell) y abre un chat nuevo:</p>
-        <div class="comando"><code>codex plugin marketplace upgrade sofia-plugins</code><button class="copiar" type="button" data-copiado="Copiado">Copiar</button></div>
-        <div class="comando"><code>codex plugin add sofia-latam@sofia-plugins</code><button class="copiar" type="button" data-copiado="Copiado">Copiar</button></div>
+        <p>Haz clic en el botón para instalarla de nuevo encima. Si no se abre, pega este comando en la Terminal (en Windows, en PowerShell):</p>
+        <div class="atual-botoes"><a class="botao" href="codex://plugins/install/sofia-latam?marketplace=sofia-plugins">Instalar de nuevo en ChatGPT</a></div>
+        <div class="comando"><code>codex plugin marketplace upgrade sofia-plugins; codex plugin add sofia-latam@sofia-plugins</code><button class="copiar" type="button" data-copiado="Copiado">Copiar</button></div>
       </div>
+      <p class="atual-fim">Después, abre una conversación nueva y haz clic en <strong>Conectar</strong>. Para no tener que repetirlo, activa <strong>Sync automatically</strong> en Personalizar › Plugins.</p>
     </section>
 
     <section class="cerebro-secao">
