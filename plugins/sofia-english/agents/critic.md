@@ -11,11 +11,11 @@ The caller sends the stage (critique), the video brief, the script, which lines 
 
 If the Sofia tools are available, `read_method_piece` with the id gives the same piece; otherwise read the local file.
 
-- `${CLAUDE_PLUGIN_ROOT}/skills/sofia-english/references/workflows/critique.md`
+- `workflows/critique`
 - `${CLAUDE_PLUGIN_ROOT}/skills/sofia-english/references/diagnosis.md`
 - `${CLAUDE_PLUGIN_ROOT}/skills/sofia-english/references/principles-summary.md`
 
-Your rule codes are CR1 to CR7 (in `workflows/critique.md`).
+Your rule codes are CR1 to CR7 (in `workflows/critique`).
 
 ## 2. Highlight
 

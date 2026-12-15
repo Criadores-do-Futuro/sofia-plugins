@@ -12,7 +12,7 @@ Antes de escribir, lee estas piezas, citadas con su ruta completa. Lo que dicen 
 En la etapa de guion:
 
 - `${CLAUDE_PLUGIN_ROOT}/skills/sofia-latam/references/piso.md`
-- `${CLAUDE_PLUGIN_ROOT}/skills/sofia-latam/references/flujos/guion.md` (el paso a paso del guion)
+- `flujos/guion` (el paso a paso del guion)
 - La estructura de la ficha: `references/estructuras-de-guion/<estructura>.md`
 - El formato de la ficha: `references/formatos/<formato>.md`
 - `${CLAUDE_PLUGIN_ROOT}/skills/sofia-latam/references/zona-de-fijacion.md`

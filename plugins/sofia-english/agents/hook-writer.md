@@ -14,7 +14,7 @@ If the Sofia tools are available, `read_method_piece` with the id gives the same
 - `${CLAUDE_PLUGIN_ROOT}/skills/sofia-english/references/hold-zone.md`
 - `${CLAUDE_PLUGIN_ROOT}/skills/sofia-english/references/knowledge/hooks-that-work.md`
 - `${CLAUDE_PLUGIN_ROOT}/skills/sofia-english/references/knowledge/archetypes-niches-bubbles.md`
-- `${CLAUDE_PLUGIN_ROOT}/skills/sofia-english/references/workflows/script.md`
+- `workflows/script`
 - the format piece: `${CLAUDE_PLUGIN_ROOT}/skills/sofia-english/references/formats/<format-id>.md`
 - the matching analyzed example, if one exists: `${CLAUDE_PLUGIN_ROOT}/skills/sofia-english/references/examples/<example-id>.md`
 - the format's dominant elements, in `${CLAUDE_PLUGIN_ROOT}/skills/sofia-english/references/addictive-elements/`

@@ -20,7 +20,7 @@ Read these pieces before writing. If the Sofia tools are available, `read_method
 Script stage:
 
 - `${CLAUDE_PLUGIN_ROOT}/skills/sofia-english/references/floor.md`
-- `${CLAUDE_PLUGIN_ROOT}/skills/sofia-english/references/workflows/script.md`
+- `workflows/script`
 - the structure piece: `${CLAUDE_PLUGIN_ROOT}/skills/sofia-english/references/structures/<structure-id>.md`
 - the format piece: `${CLAUDE_PLUGIN_ROOT}/skills/sofia-english/references/formats/<format-id>.md`
 - `${CLAUDE_PLUGIN_ROOT}/skills/sofia-english/references/hold-zone.md`

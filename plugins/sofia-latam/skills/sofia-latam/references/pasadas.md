@@ -86,7 +86,7 @@ Igual que el hook, con estos cambios:
 3. Quita las marcas repetidas y ordena de lo que más cambia el video a lo que menos.
 4. En la crítica, las fallas se vuelven marcas: no detienen la entrega.
 5. Muestra las marcas en una tabla numerada (número, fragmento, por qué cambiar, sugerencia). El código de la regla queda en la ficha; en el comentario, el principio va en palabras.
-6. La persona responde ("acepto 1 y 3, rechazo 2"). Con todas respondidas, arma la versión nueva y súmala a la ficha. Detalle en [crítica](flujos/critica.md).
+6. La persona responde ("acepto 1 y 3, rechazo 2"). Con todas respondidas, arma la versión nueva y súmala a la ficha. Detalle en `flujos/critica`.
 
 ## 8. Codex
 

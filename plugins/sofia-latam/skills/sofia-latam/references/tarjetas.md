@@ -466,7 +466,7 @@ Si la sesión tiene la herramienta `check_script` de Sofia, ella revisa parte de
 
 - **GL1.** Un término del método (hook, CTA, burbuja, retención, B-roll y los otros de esta pieza) aparece ante la persona como dice la columna "Cómo explicarlo", o con esa explicación en la misma frase.
 
-### flujos/critica (flujos/critica.md)
+### flujos/critica (flujos/critica)
 
 - **CR1.** El tema hace parar y la moraleja cabe en una frase.
 - **CR2.** La primera frase despierta una emoción.

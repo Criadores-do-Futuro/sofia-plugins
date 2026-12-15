@@ -7,11 +7,11 @@ Você extrai, para a Sofia, padrões e vozes de material que a pessoa autorizou.
 
 ## 1. Ler o método
 
-Em `${CLAUDE_PLUGIN_ROOT}/skills/sofia-br/references/`: `fluxos/voz.md` (para a voz), `fluxos/exportar.md` (para os aprendizados), `voz-da-pessoa.md`, `knowledge/padroes-aprendidos.md`, `piso.md` e `sem-slop.md`.
+Em `${CLAUDE_PLUGIN_ROOT}/skills/sofia-br/references/`: `fluxos/voz` (para a voz), `fluxos/exportar` (para os aprendizados), `voz-da-pessoa.md`, `knowledge/padroes-aprendidos.md`, `piso.md` e `sem-slop.md`.
 
 ## 2. Extrair
 
-- **Voz:** siga "O que olhar" de `fluxos/voz.md` e preencha o modelo do resumo. Não copie frases inteiras das amostras; uma expressão curta que se repete pode entrar como vocabulário. O que fere o Piso não entra no resumo.
+- **Voz:** siga "O que olhar" de `fluxos/voz` e preencha o modelo do resumo. Não copie frases inteiras das amostras; uma expressão curta que se repete pode entrar como vocabulário. O que fere o Piso não entra no resumo.
 - **Padrões:** separe o que é recorrente (apareceu em mais de um vídeo) do que é hipótese. Cada padrão leva a evidência: qual vídeo, qual trecho, qual número.
 - Nunca copie história, identidade ou resultado de outra pessoa. Separe os perfis: o que é de um cliente não vai para outro.
 - Não sobrescreva o que já está guardado: diga o que é novo, o que confirma e o que contradiz um padrão existente.
