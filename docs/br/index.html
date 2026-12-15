@@ -27,6 +27,7 @@
     <h1>Instale a Sofia</h1>
     <p class="frase">A mentora de roteiro para vídeo curto. Ela funciona dentro do Claude ou do ChatGPT que você já usa.</p>
     <p class="nota-topo">Leva uns 2 minutos. Você não precisa saber nada de computador.</p>
+    <p class="ja-tem">Já tem a Sofia instalada? <a href="#atualizar">Atualize em 1 minuto ↓</a></p>
     <ol class="trilha">
       <li><a href="#passo-1"><b>1</b>Instalar</a></li>
       <li><a href="#passo-2"><b>2</b>Entrar na sua conta</a></li>
@@ -196,25 +197,26 @@
     </section>
 
     <section class="atual" id="atualizar">
-      <span class="etiqueta">Versões novas</span>
-      <h2>A Sofia se atualiza sozinha</h2>
-      <p>Ligue uma vez e as versões novas chegam sem você fazer nada. Quem instalou antes de dezembro precisa disso para o login funcionar.</p>
+      <span class="etiqueta">Já tem a Sofia?</span>
+      <h2>Atualize ou instale de novo em 1 minuto</h2>
+      <p>Serve para quem instalou uma versão antiga, para quem a Sofia parou de entrar na conta e para quem só quer reinstalar. Escolha o app que você usa:</p>
       <div class="atual-item">
         <h3>Claude, no app e no navegador</h3>
-        <p>Em <strong>Personalizar › Plugins</strong>, abra o marketplace da Sofia e ligue <strong>Sync automatically</strong>. Para buscar agora, clique em <strong>Check for updates</strong>.</p>
+        <p>Em <strong>Personalizar › Plugins</strong>, clique em <strong>Check for updates</strong>. Se continuar igual, remova a Sofia e clique num botão abaixo para instalar de novo:</p>
+        <div class="atual-botoes"><a class="botao" href="https://claude.ai/desktop/customize/plugins/new?marketplace=Criadores-do-Futuro/sofia-plugins&amp;plugin=sofia-br" target="_blank" rel="noopener noreferrer">Instalar de novo no app</a><a class="botao secundario" href="https://claude.ai/customize/plugins/new?marketplace=Criadores-do-Futuro/sofia-plugins&amp;plugin=sofia-br" target="_blank" rel="noopener noreferrer">No navegador</a></div>
       </div>
       <div class="atual-item">
         <h3>Claude Code</h3>
-        <p>Digite <strong>/plugin</strong>, abra a aba <strong>Marketplaces</strong>, escolha <strong>sofia-plugins</strong> e ligue a atualização automática. Para atualizar agora:</p>
-        <div class="comando"><code>claude plugin marketplace update sofia-plugins</code><button class="copiar" type="button" data-copiado="Copiado">Copiar</button></div>
-        <div class="comando"><code>claude plugin update sofia-br@sofia-plugins</code><button class="copiar" type="button" data-copiado="Copiado">Copiar</button></div>
+        <p>Cole este comando no Terminal (no Windows, no PowerShell) e aperte Enter:</p>
+        <div class="comando"><code>claude plugin marketplace update sofia-plugins; claude plugin update sofia-br@sofia-plugins</code><button class="copiar" type="button" data-copiado="Copiado">Copiar</button></div>
       </div>
       <div class="atual-item">
         <h3>App do ChatGPT e Codex</h3>
-        <p>No ChatGPT de empresa ou escola, a atualização chega sozinha todo dia. Na conta pessoal, atualize no Terminal (no Windows, no PowerShell) e abra um chat novo:</p>
-        <div class="comando"><code>codex plugin marketplace upgrade sofia-plugins</code><button class="copiar" type="button" data-copiado="Copiado">Copiar</button></div>
-        <div class="comando"><code>codex plugin add sofia-br@sofia-plugins</code><button class="copiar" type="button" data-copiado="Copiado">Copiar</button></div>
+        <p>Clique no botão para instalar de novo por cima. Se não abrir, cole este comando no Terminal (no Windows, no PowerShell):</p>
+        <div class="atual-botoes"><a class="botao" href="codex://plugins/install/sofia-br?marketplace=sofia-plugins">Instalar de novo no ChatGPT</a></div>
+        <div class="comando"><code>codex plugin marketplace upgrade sofia-plugins; codex plugin add sofia-br@sofia-plugins</code><button class="copiar" type="button" data-copiado="Copiado">Copiar</button></div>
       </div>
+      <p class="atual-fim">Depois, abra uma conversa nova e clique em <strong>Conectar</strong>. Para não precisar fazer isso de novo, ligue <strong>Sync automatically</strong> em Personalizar › Plugins.</p>
     </section>
 
     <section class="cerebro-secao">
