@@ -3,7 +3,20 @@
   "mcpServers": {
     "sofia": {
       "type": "streamable-http",
-      "url": "https://sofia.academiacreadoresdelfuturo.com/mcp"
+      "url": "https://sofia.academiacreadoresdelfuturo.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://plataforma.academiacriadoresdofuturo.com.br/entrar",
+            "tokenUrl": "https://plataforma.academiacriadoresdofuturo.com.br/api/sofia-oauth/token",
+            "registrationUrl": "https://plataforma.academiacriadoresdofuturo.com.br/api/sofia-oauth/registrar",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
     }
   }
 }

@@ -19,7 +19,7 @@ from pathlib import Path
 import jsonschema
 
 from validate_plugins import (CLAUDE_ICON, LISTINGS, MCP_SCHEMA, NAMES, OPENAI_ICON, ROOT, SCHEMA, listing,
-                              mcp_config, validate_all, validate_plugin)
+                              mcp_config, openai_auth_issues, portable_mcp, validate_all, validate_plugin)
 
 # O que fica fora do pacote da OpenAI, no primeiro nível da pasta do plugin.
 OPENAI_SKIP = {".claude-plugin", ".codex-plugin", "agents", ".gitignore", ".mcp.json"}
@@ -41,7 +41,10 @@ def inspect_openai(path: Path) -> list[str]:
         archive.extractall(temp)
         root = Path(temp)
         jsonschema.validate(json.loads((root / "plugin.json").read_text()), SCHEMA)
-        jsonschema.validate(json.loads((root / "mcp.json").read_text()), MCP_SCHEMA)
+        mcp = json.loads((root / "mcp.json").read_text())
+        jsonschema.validate(portable_mcp(mcp), MCP_SCHEMA)
+        for key, server in mcp["mcpServers"].items():
+            problems.extend(openai_auth_issues(key, server))
         for forbidden in (".app.json", "hooks", ".claude-plugin", ".codex-plugin", ".mcp.json"):
             if (root / forbidden).exists():
                 problems.append(f"O portal recusa ou ignora {forbidden} no pacote da OpenAI")

@@ -57,6 +57,59 @@ def mcp_config(name: str) -> dict:
     return json.loads((LISTINGS / f"{name}.mcp.json").read_text())
 
 
+# Login da Sofia (o mesmo servidor de autorização nos três hosts, lido em
+# /.well-known/oauth-authorization-server): OAuth com registro dinâmico de cliente (DCR).
+OPENAI_AUTH = {
+    "type": "oauth",
+    "authorizationUrl": "https://plataforma.academiacriadoresdofuturo.com.br/entrar",
+    "tokenUrl": "https://plataforma.academiacriadoresdofuturo.com.br/api/sofia-oauth/token",
+    "registrationUrl": "https://plataforma.academiacriadoresdofuturo.com.br/api/sofia-oauth/registrar",
+    "client": {"mode": "dcr"},
+}
+
+
+def portable_mcp(config: dict) -> dict:
+    """O mcp.json sem as extensões da OpenAI no servidor, para validar contra o schema fechado do
+    Agent Plugins 1.0.0. O ChatGPT e o Codex leem extensions.com.openai.auth no servidor; o resto
+    do arquivo segue o schema portátil."""
+    copy = json.loads(json.dumps(config))
+    for server in copy.get("mcpServers", {}).values():
+        if isinstance(server, dict):
+            server.pop("extensions", None)
+    return copy
+
+
+def openai_auth_issues(key: str, server: dict) -> list[str]:
+    """O portal recusa o pacote (mcp_auth_incomplete) sem auth.type e, para oauth, sem
+    authorizationUrl, tokenUrl e client.mode; no modo dcr, também registrationUrl."""
+    issues: list[str] = []
+    extensions = server.get("extensions") or {}
+    if set(extensions) - {"com.openai"}:
+        issues.append(f"{key}: extensão desconhecida no servidor: {sorted(set(extensions) - {'com.openai'})}")
+    auth = (extensions.get("com.openai") or {}).get("auth")
+    if not isinstance(auth, dict):
+        return [*issues, f"{key}: declare extensions.com.openai.auth.type"]
+    kind = auth.get("type")
+    if kind not in {"none", "oauth", "mixed"}:
+        return [*issues, f"{key}: auth.type precisa ser none, oauth ou mixed"]
+    if kind == "none":
+        issues.append(f"{key}: o MCP da Sofia exige login; não use auth.type none")
+        return issues
+    for field in ("authorizationUrl", "tokenUrl"):
+        if not str(auth.get(field, "")).startswith("https://"):
+            issues.append(f"{key}: auth.{field} ausente ou sem https")
+    mode = (auth.get("client") or {}).get("mode")
+    if mode not in {"dcr", "provided", "cimd"}:
+        issues.append(f"{key}: auth.client.mode precisa ser dcr, provided ou cimd")
+    if mode == "dcr" and not str(auth.get("registrationUrl", "")).startswith("https://"):
+        issues.append(f"{key}: modo dcr pede auth.registrationUrl https")
+    if mode == "provided" and not auth["client"].get("clientId"):
+        issues.append(f"{key}: modo provided pede auth.client.clientId")
+    if mode == "cimd" and set(auth["client"]) != {"mode"}:
+        issues.append(f"{key}: modo cimd leva só mode em client")
+    return issues
+
+
 def _texto(valor: object) -> bool:
     return isinstance(valor, str) and bool(valor.strip())
 
@@ -65,7 +118,7 @@ def mcp_issues(name: str, review: dict) -> list[str]:
     """O que o portal da OpenAI exige de um plugin com MCP: um servidor, HTTPS, auth e os casos."""
     issues: list[str] = []
     config = mcp_config(name)
-    jsonschema.validate(config, MCP_SCHEMA)
+    jsonschema.validate(portable_mcp(config), MCP_SCHEMA)
     servers = config["mcpServers"]
     if len(servers) != 1:
         issues.append("O portal conecta um MCP por plugin: declare exatamente um servidor")
@@ -74,9 +127,11 @@ def mcp_issues(name: str, review: dict) -> list[str]:
             issues.append(f"{key}: use type streamable-http")
         if not str(server.get("url", "")).startswith("https://"):
             issues.append(f"{key}: o endereço precisa ser https")
-        # O mcp.json do Agent Plugins 1.0.0 é fechado: um bloco extensions.com.openai.auth no
-        # servidor o torna inválido e um cliente estrito desliga o servidor. O login (OAuth com
-        # registro dinâmico) se descobre pelo 401 do servidor e se escolhe no portal.
+        if server.get("headers"):
+            issues.append(f"{key}: envio público não aceita headers no servidor")
+        # O auth vai só neste mcp.json (pacote da OpenAI). O .mcp.json da pasta do plugin, que o
+        # Claude lê, fica sem extensões: lá o login se descobre pelo 401 do servidor.
+        issues.extend(openai_auth_issues(key, server))
     for forbidden in ("test_credentials", "reviewer_instructions"):
         if forbidden in review:
             issues.append(f"O ZIP recusa {forbidden}: isso vai no formulário seguro do portal")
@@ -439,6 +494,8 @@ def validate_complete(folder: Path) -> dict:
         servers = json.loads((folder / ".mcp.json").read_text())["mcpServers"]
         check(bool(servers) and all(s.get("url", "").startswith("https://") for s in servers.values()),
               "Conector precisa ser https")
+        check(not any("extensions" in s for s in servers.values()),
+              "extensions no .mcp.json da pasta: o Claude não aceita; o auth da OpenAI fica em listings/")
         check((folder / "README.md").exists() and (folder / "LICENSE").exists(), "README ou LICENSE ausente")
         for path in folder.rglob("*"):
             rel = path.relative_to(folder)
