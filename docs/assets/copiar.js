@@ -39,3 +39,19 @@ document.querySelectorAll("[data-copiar]").forEach(function (link) {
     document.dispatchEvent(new CustomEvent("sofia:copiado", { detail: { guia: link.dataset.guia } }));
   });
 });
+
+// Campos para colar no ChatGPT (Nome, URL): clicar em qualquer parte do quadro copia, não só no botão.
+document.querySelectorAll(".f-copiavel .comando").forEach(function (quadro) {
+  quadro.addEventListener("click", function (e) {
+    if (e.target.closest(".copiar")) return; // o botão já copia sozinho
+    quadro.querySelector(".copiar").click();
+  });
+});
+// O quadro fica verde por 2 segundos depois de copiar.
+document.querySelectorAll(".f-copiavel .copiar").forEach(function (botao) {
+  botao.addEventListener("click", function () {
+    var quadro = botao.parentElement;
+    quadro.classList.add("copiado-ok");
+    setTimeout(function () { quadro.classList.remove("copiado-ok"); }, 2000);
+  });
+});

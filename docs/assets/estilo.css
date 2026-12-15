@@ -224,6 +224,20 @@ main.largo, main.largo ~ footer { max-width: 880px; }
 .guia-tela[data-detalhe="1"] .g-detalhe,
 .guia-tela[data-feito="1"] .g-feito { opacity: 1; }
 .guia-tela[data-feito="1"] .g-adicionar { opacity: 0; }
+/* Só no guia do servidor MCP personalizado. */
+.g-m-nome, .g-m-url, .g-m-oauth, .g-m-chip1, .g-m-chip2, .g-m-conectado { opacity: 0; }
+.guia-tela[data-mnome="1"] .g-m-nome,
+.guia-tela[data-murl="1"] .g-m-url,
+.guia-tela[data-moauth="1"] .g-m-oauth,
+.guia-tela[data-mchip="1"] .g-m-chip1,
+.guia-tela[data-mchip="2"] .g-m-chip2,
+.guia-tela[data-mconectado="1"] .g-m-conectado { opacity: 1; }
+.guia-tela[data-moauth="1"] .g-m-auth-vazio,
+.guia-tela[data-mconectado="1"] .g-m-conectar { opacity: 0; }
+.guia-tela[data-mfoco="nome"] .g-m-campo-nome,
+.guia-tela[data-mfoco="url"] .g-m-campo-url,
+.guia-tela[data-mfoco="auth"] .g-m-campo-auth { stroke: var(--roxo); stroke-width: 2; }
+.g-m-seta { fill: none; stroke: var(--roxo-escuro); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .g-entrada-cheia { stroke: var(--roxo); stroke-width: 1.5; }
 .g-pilula-fundo { fill: var(--roxo-escuro); }
 .g-gira { fill: none; stroke: var(--creme-forte); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 26 12; transform-box: fill-box; transform-origin: center; animation: g-gira 0.8s linear infinite; }

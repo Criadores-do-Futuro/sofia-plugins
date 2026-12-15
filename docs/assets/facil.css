@@ -185,3 +185,17 @@ main.facil:not(.com-js) .f-aparelho { display: none; }
 main.facil:not([data-app="chatgpt"]) [data-app-so="chatgpt"] { display: none; }
 .f-pronto-gp { padding: 12px 16px; border-radius: 14px; background: rgba(31,122,112,.3); border: 2px solid #1f7a70; color: var(--creme-forte); font-weight: 600; }
 .f-aparelho { margin-top: 22px; }
+
+/* ChatGPT sem "Adicionar um marketplace": o caminho do servidor MCP personalizado. */
+.f-mcp { border: 2px dashed var(--foco); }
+.f-mcp summary { font-size: 18px; }
+.f-mcp summary::marker { color: var(--foco); }
+.f-ver-mcp { grid-template-columns: 1fr !important; }
+.f-ver-mcp .guia { max-width: 560px; justify-self: center; }
+.f-toque { margin: 4px 0 0; font-size: 15px; color: var(--foco); font-weight: 700; }
+.f-toque::before { content: "👆 "; }
+.f-copiavel { margin-top: 8px; }
+.f-copiavel .comando { cursor: pointer; border: 2px solid var(--foco); }
+.f-ver-mcp .f-lista li { min-width: 0; }
+.f-copiavel .comando code { font-size: 17px; white-space: normal; overflow-wrap: anywhere; }
+.f-copiavel .comando.copiado-ok { background: rgba(31,122,112,.45); }
