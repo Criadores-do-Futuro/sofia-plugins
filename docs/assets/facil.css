@@ -1,0 +1,142 @@
+/* Página de instalação simples: um caminho por vez, botões grandes e fáceis de achar. */
+main.facil { max-width: 680px; }
+main.facil ~ footer { max-width: 680px; }
+main.facil h1 { margin-bottom: 10px; }
+main.facil .frase { font-size: 19px; margin-bottom: 20px; }
+main.facil .frase strong { color: var(--creme-forte); }
+main.facil p { overflow-wrap: anywhere; }
+
+/* "Já tenho a Sofia": um cartão claro, mas mais discreto que os botões de instalar. */
+.f-ja {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 18px; margin: 0 0 40px;
+  border: 2px dashed var(--creme-apagado); border-radius: 16px;
+  color: var(--creme-forte); text-decoration: none;
+}
+.f-ja:hover { background: rgba(236, 223, 196, 0.08); }
+.f-ja > span:nth-child(2) { flex: 1; display: grid; }
+.f-ja b { font-size: 18px; }
+.f-ja small { font-size: 15px; color: var(--creme-apagado); }
+.f-ja-icone { font-size: 26px; line-height: 1; }
+
+/* Cada passo: número grande e título. O número não parece botão: é só um rótulo. */
+.f-passo { margin: 0 0 48px; scroll-margin-top: 16px; }
+.f-titulo {
+  display: flex; align-items: center; gap: 14px;
+  margin: 0 0 10px;
+  font-family: "Federo", Georgia, serif; font-weight: 400;
+  font-size: clamp(26px, 6vw, 34px); line-height: 1.15; color: var(--creme-forte);
+}
+.f-num {
+  flex: none; width: 48px; height: 48px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 3px solid var(--foco); color: var(--foco);
+  font-family: "Silkscreen", ui-monospace, monospace; font-size: 22px;
+}
+.f-passo > p { margin: 0 0 14px; }
+
+/* Passo 1: os dois apps, como cartões grandes de tocar. */
+.f-apps { display: grid; gap: 14px; margin: 0 0 14px; }
+@media (min-width: 560px) { .f-apps { grid-template-columns: 1fr 1fr; } }
+.f-app {
+  position: relative;
+  display: flex; align-items: center; gap: 14px;
+  min-height: 88px; padding: 14px 18px;
+  border: 3px solid var(--creme); border-radius: 18px;
+  background: var(--roxo-escuro); color: var(--creme-forte);
+  font: inherit; text-align: left; cursor: pointer;
+  box-shadow: 0 5px 0 rgba(0,0,0,.35);
+  transition: transform .08s ease, box-shadow .08s ease, background .15s ease;
+}
+.f-app:hover { background: #4a2139; }
+.f-app:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.35); }
+.f-app:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+.f-app-logo { flex: none; width: 56px; height: 56px; border-radius: 14px; background: var(--creme-forte); display: grid; place-items: center; }
+.f-app-txt { display: grid; flex: 1; }
+.f-app-txt small { font-size: 15px; color: var(--creme-apagado); }
+.f-app-txt b { font-family: "Federo", Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.1; }
+.f-app-ok {
+  flex: none; width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 3px solid var(--creme-apagado); color: transparent; font-weight: 800; font-size: 18px;
+}
+.f-app[aria-pressed="true"] { background: var(--creme); color: var(--roxo-escuro); border-color: var(--creme-forte); }
+.f-app[aria-pressed="true"] .f-app-txt small { color: var(--roxo-claro); }
+.f-app[aria-pressed="true"] .f-app-ok { background: #1f7a70; border-color: #1f7a70; color: #fff; }
+
+.f-dica { font-size: 16px; color: var(--creme-apagado); margin: 8px 0; }
+.f-dica a { color: var(--creme-forte); font-weight: 700; }
+.f-celular { display: flex; align-items: center; gap: 10px; }
+.f-celular svg { flex: none; }
+.f-vazio {
+  padding: 18px; border-radius: 16px; background: rgba(0,0,0,.2);
+  font-size: 18px; color: var(--creme-forte); text-align: center;
+}
+.f-vazio::before { content: "☝ "; }
+main.facil:not(.com-js) .f-vazio { display: none; }
+
+/* O botão principal: grande, creme, com o logo e uma seta. Só um por app. */
+.f-trilho { display: grid; gap: 4px; }
+.f-trilho[hidden] { display: none; }
+main.facil:not(.com-js) .f-trilho + .f-trilho { margin-top: 32px; padding-top: 28px; border-top: 2px solid rgba(236,223,196,.2); }
+.f-grande {
+  display: flex; align-items: center; gap: 14px;
+  min-height: 76px; padding: 12px 22px 12px 12px;
+  border-radius: 20px;
+  background: #f9d66b; color: var(--roxo-escuro);
+  font-size: clamp(20px, 5vw, 24px); font-weight: 800; text-decoration: none;
+  border: 3px solid #fff3c4;
+  box-shadow: 0 6px 0 #8a5a12, 0 10px 24px rgba(0,0,0,.3);
+  transition: transform .08s ease, box-shadow .08s ease, background .15s ease;
+}
+.f-grande > span:nth-child(2) { flex: 1; }
+.f-grande:hover { background: #ffe28a; }
+.f-grande:active { transform: translateY(4px); box-shadow: 0 2px 0 #8a5a12, 0 4px 10px rgba(0,0,0,.3); }
+.f-grande:focus-visible { outline: 3px solid var(--foco); outline-offset: 4px; }
+.f-grande-logo { flex: none; width: 52px; height: 52px; border-radius: 14px; background: #fff; display: grid; place-items: center; }
+.f-grande-logo img { width: 32px; height: 32px; }
+.f-grande .seta { flex: none; }
+.f-medio { min-height: 66px; font-size: 19px; }
+.f-medio .f-grande-logo { width: 44px; height: 44px; }
+
+.f-depois { margin: 22px 0 10px; font-size: 19px; font-weight: 700; color: var(--creme-forte); }
+
+/* A animação e a lista dos cliques, lado a lado no computador. */
+.f-ver { display: grid; gap: 16px; align-items: center; margin: 0 0 8px; background: var(--roxo-escuro); border-radius: 18px; padding: 16px; }
+@media (min-width: 640px) { .f-ver { grid-template-columns: 1.3fr 1fr; } }
+.f-ver .guia, .f-ver .login-tela { margin: 0; width: 100%; height: auto; }
+.f-lista { list-style: none; counter-reset: f; margin: 0; padding: 0; display: grid; gap: 12px; }
+.f-lista li { counter-increment: f; position: relative; padding-left: 44px; min-height: 30px; font-size: 18px; line-height: 1.4; color: var(--creme-forte); }
+.f-lista li::before {
+  content: counter(f); position: absolute; left: 0; top: -1px;
+  width: 30px; height: 30px; border-radius: 50%; box-sizing: border-box;
+  display: grid; place-items: center;
+  border: 2px solid var(--foco); color: var(--foco);
+  font-family: "Silkscreen", ui-monospace, monospace; font-size: 14px;
+}
+/* O passo que a animação está mostrando agora (guia.js marca com .agora). */
+.f-lista li.agora::before { background: var(--foco); color: var(--roxo-escuro); }
+
+.f-pronto { margin-top: 18px; padding: 14px 18px; border-radius: 16px; background: rgba(31,122,112,.35); border: 2px solid #1f7a70; font-weight: 700; color: var(--creme-forte); }
+.f-pronto::before { content: "✓ "; }
+
+/* Atualizar. */
+.f-caixa { background: var(--roxo-escuro); border-radius: 20px; padding: 22px; margin: 0 0 48px; scroll-margin-top: 16px; }
+.f-caixa h2 { margin: 0 0 8px; font-family: "Federo", Georgia, serif; font-weight: 400; font-size: 28px; color: var(--creme-forte); }
+.f-at-botoes { display: grid; gap: 14px; margin: 14px 0 6px; }
+@media (min-width: 600px) { .f-at-botoes { grid-template-columns: 1fr 1fr; } }
+
+/* Ajuda: fechada por padrão, parece claramente uma pergunta para abrir. */
+.f-ajuda { display: grid; gap: 12px; margin-top: 40px; }
+.f-ajuda details { background: var(--roxo-escuro); border-radius: 16px; padding: 0 18px; margin: 0; }
+.f-ajuda details[open] { padding-bottom: 16px; }
+.f-ajuda summary { cursor: pointer; padding: 16px 0; font-weight: 700; font-size: 18px; color: var(--creme-forte); }
+.f-ajuda h3 { font-size: 17px; margin: 18px 0 6px; color: var(--creme-forte); }
+.f-ajuda .onde-lista { margin-top: 4px; }
+
+main.facil .comando { max-width: 100%; }
+main.facil .comando code { min-width: 0; overflow-x: auto; }
+.f-trilho, .f-ver, .f-caixa, .f-at-botoes { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .f-ver { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); } }
+@media (min-width: 600px) { .f-at-botoes { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.f-trilho > *, .f-ver > * { min-width: 0; }
