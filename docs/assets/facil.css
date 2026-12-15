@@ -146,6 +146,7 @@ main.facil[data-aparelho="computador"] [data-so="celular"],
 main.facil[data-aparelho="celular"] [data-so="computador"] { display: none !important; }
 
 .f-nao-abriu { margin: 10px 0 0; padding: 12px 16px; border-radius: 14px; background: rgba(249,214,107,.15); border: 2px solid #f9d66b; color: var(--creme-forte); font-size: 16px; }
+.f-colar { margin: 10px 0 0; padding: 12px 16px; border-radius: 14px; background: rgba(120,200,170,.14); border: 2px solid #7fd1b0; color: var(--creme-forte); font-size: 16px; }
 .f-nao-abriu a { color: #ffe28a; font-weight: 700; }
 .f-ver-texto { grid-template-columns: minmax(0, 1fr) !important; }
 

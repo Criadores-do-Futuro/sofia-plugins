@@ -41,6 +41,14 @@
   // 2,5 segundos, mostramos o "Não abriu?" com o link para baixar o app.
   main.querySelectorAll("a[data-esquema]").forEach(function (a) {
     a.addEventListener("click", function () {
+      // O app às vezes abre sem a mensagem (por exemplo, quando já estava aberto). Copiamos o pedido no mesmo
+      // clique e mostramos como colar.
+      if (a.dataset.pedido) {
+        copiarTexto(a.dataset.pedido, function () {
+          var colar = main.querySelector('[data-colar="' + a.dataset.esquema + '"]');
+          if (colar) colar.hidden = false;
+        });
+      }
       var saiu = false;
       function marcar() { saiu = true; }
       window.addEventListener("blur", marcar, { once: true });
