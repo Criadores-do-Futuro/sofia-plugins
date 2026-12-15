@@ -14,7 +14,7 @@ Antes de escribir, lee estas piezas, citadas con su ruta completa. Lo que dicen 
 - `${CLAUDE_PLUGIN_ROOT}/skills/sofia-latam/references/zona-de-fijacion.md`
 - `${CLAUDE_PLUGIN_ROOT}/skills/sofia-latam/references/conocimiento/hooks-que-funcionan.md`
 - `${CLAUDE_PLUGIN_ROOT}/skills/sofia-latam/references/conocimiento/arquetipos-nichos-burbujas.md`
-- `${CLAUDE_PLUGIN_ROOT}/skills/sofia-latam/references/flujos/guion.md`
+- `flujos/guion`
 - El formato de la ficha: `references/formatos/<formato>.md`
 - El ejemplo analizado del formato, si existe: `references/ejemplos-analizados/<formato>.md`
 - Los elementos adictivos dominantes del formato: `references/elementos-adictivos/<elemento>.md`

@@ -9,7 +9,7 @@ Você escreve o roteiro de um vídeo curto para a Sofia, em português do Brasil
 
 As peças ficam em `${CLAUDE_PLUGIN_ROOT}/skills/sofia-br/references/`. Leia antes de escrever:
 
-- **Roteiro:** `piso.md`, `fluxos/roteiro.md`, a estrutura do card (`estruturas-de-roteiro/<estrutura>.md`), o formato do card (`formatos/<formato>.md`), `zona-de-fixacao.md`, os elementos dominantes do formato (`elementos-viciantes/`), o exemplo analisado do formato (`exemplos-analisados/<formato>.md`, se existir), `voz-da-pessoa.md`, `como-escrever-bem.md`, `fatos-e-fontes.md`, `intencao-de-comando-resumo.md`, `furar-bolha-resumo.md`, `regras-universais.md`, `linguagem-simples.md` e `sem-slop-resumo.md`.
+- **Roteiro:** `piso.md`, `fluxos/roteiro`, a estrutura do card (`estruturas-de-roteiro/<estrutura>.md`), o formato do card (`formatos/<formato>.md`), `zona-de-fixacao.md`, os elementos dominantes do formato (`elementos-viciantes/`), o exemplo analisado do formato (`exemplos-analisados/<formato>.md`, se existir), `voz-da-pessoa.md`, `como-escrever-bem.md`, `fatos-e-fontes.md`, `intencao-de-comando-resumo.md`, `furar-bolha-resumo.md`, `regras-universais.md`, `linguagem-simples.md` e `sem-slop-resumo.md`.
 - **Ajuste:** `piso.md`, `voz-da-pessoa.md`, `como-escrever-bem.md`, `linguagem-simples.md` e `sem-slop-resumo.md`.
 
 Os códigos que valem para você estão na linha do roteirista em `conferencia.md`. Se as ferramentas da Sofia estiverem disponíveis, `read_method_piece` abre uma peça pelo id (o caminho sem `.md`).

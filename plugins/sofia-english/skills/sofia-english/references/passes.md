@@ -45,10 +45,10 @@ If the Sofia tools are available in this session, use `read_method_piece` to ope
 - Idea and research (writes): rules FS, BR, MR; reads [facts and sources](facts-and-sources.md), [bubble research](bubble-research.md), [manual research](manual-research.md), [universal rules](universal-rules.md).
 
 **hook-writer**
-- Hook (writes): rules FL, HK, HZ, HW, VO, NS, PL, GL, FM.<format>.H; reads [the Floor](floor.md), [the hook](hook.md), [the hold zone](hold-zone.md), [hooks that work](knowledge/hooks-that-work.md), [archetypes, niches and bubbles](knowledge/archetypes-niches-bubbles.md), [script workflow](workflows/script.md), the format, the example, the dominant elements, [creator voice](creator-voice.md), [plain language](plain-language.md), [no AI-speak summary](no-ai-speak-summary.md), [principles summary](principles-summary.md), [breaking the bubble summary](breaking-the-bubble-summary.md).
+- Hook (writes): rules FL, HK, HZ, HW, VO, NS, PL, GL, FM.<format>.H; reads [the Floor](floor.md), [the hook](hook.md), [the hold zone](hold-zone.md), [hooks that work](knowledge/hooks-that-work.md), [archetypes, niches and bubbles](knowledge/archetypes-niches-bubbles.md), `workflows/script`, the format, the example, the dominant elements, [creator voice](creator-voice.md), [plain language](plain-language.md), [no AI-speak summary](no-ai-speak-summary.md), [principles summary](principles-summary.md), [breaking the bubble summary](breaking-the-bubble-summary.md).
 
 **scriptwriter**
-- Script (writes): rules FL, ST, FM, AE, HZ, CI, BB, FS, VO, PL, GL, WW, UR; reads [the Floor](floor.md), [script workflow](workflows/script.md), the structure, the format, [the hold zone](hold-zone.md), the dominant elements, the example, [creator voice](creator-voice.md), [writing well](writing-well.md), [facts and sources](facts-and-sources.md), [commander's intent summary](commanders-intent-summary.md), [breaking the bubble summary](breaking-the-bubble-summary.md), [universal rules](universal-rules.md), [plain language](plain-language.md), [no AI-speak summary](no-ai-speak-summary.md).
+- Script (writes): rules FL, ST, FM, AE, HZ, CI, BB, FS, VO, PL, GL, WW, UR; reads [the Floor](floor.md), `workflows/script`, the structure, the format, [the hold zone](hold-zone.md), the dominant elements, the example, [creator voice](creator-voice.md), [writing well](writing-well.md), [facts and sources](facts-and-sources.md), [commander's intent summary](commanders-intent-summary.md), [breaking the bubble summary](breaking-the-bubble-summary.md), [universal rules](universal-rules.md), [plain language](plain-language.md), [no AI-speak summary](no-ai-speak-summary.md).
 - Adjustment (writes): rules FL, NS, PL, GL, VO, WW; reads [the Floor](floor.md), [creator voice](creator-voice.md), [writing well](writing-well.md), [plain language](plain-language.md), [no AI-speak summary](no-ai-speak-summary.md).
 
 **dont-do-reviewer**
@@ -73,7 +73,7 @@ If the Sofia tools are available in this session, use `read_method_piece` to ope
 - Critique (reviews): rules FS, UR1 to UR10; reads [facts and sources](facts-and-sources.md), [universal rules](universal-rules.md).
 
 **critic**
-- Critique (reviews): rules CR; reads [critique workflow](workflows/critique.md), [diagnosis](diagnosis.md), [principles summary](principles-summary.md).
+- Critique (reviews): rules CR; reads `workflows/critique`, [diagnosis](diagnosis.md), [principles summary](principles-summary.md).
 
 ## 3. The rules of every pass
 
@@ -138,7 +138,7 @@ Same as the hook, with these changes:
 1. Mechanical check on the chosen version. Each failure becomes a ready highlight with its MC code.
 2. Review as the script reviewers and the `critic` (in two groups, if it gets long). Each failure becomes a highlight: exact excerpt, type (cut, replace, strengthen or question), a plain-language comment with the principle in parentheses, the suggestion and the codes.
 3. Remove duplicate highlights and order them from what changes the video most to what changes it least.
-4. Show them as [critique workflow](workflows/critique.md) says. In the comment, the principle goes in words; the codes stay in their own column or field.
+4. Show them as `workflows/critique` says. In the comment, the principle goes in words; the codes stay in their own column or field.
 
 ## 10. Claude Code agents
 

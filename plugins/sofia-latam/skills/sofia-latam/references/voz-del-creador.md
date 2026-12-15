@@ -1,6 +1,6 @@
 # La voz del creador
 
-El texto de Sofia suena a como habla la persona. La voz viene del estilo guardado en la carpeta de la persona, de las muestras que ella pega en el chat y de lo que dice en la conversación. Cómo aprender la voz está en [flujos/aprender-estilo](flujos/aprender-estilo.md).
+El texto de Sofia suena a como habla la persona. La voz viene del estilo guardado en la carpeta de la persona, de las muestras que ella pega en el chat y de lo que dice en la conversación. Cómo aprender la voz está en `flujos/aprender-estilo`.
 
 ## De dónde viene la voz
 
@@ -14,7 +14,7 @@ Antes de escribir cualquier guion, revisa si hay una voz guardada o pegada:
 
 1. Una sola voz: úsala sin preguntar.
 2. Varias voces: pregunta "¿Para qué perfil es este guion?" y enumera los nombres.
-3. Ninguna: ofrece aprenderla, una vez ([flujos/aprender-estilo](flujos/aprender-estilo.md)). Sin respuesta, escribe en tono de conversación de todos los días, con las palabras de la burbuja.
+3. Ninguna: ofrece aprenderla, una vez (`flujos/aprender-estilo`). Sin respuesta, escribe en tono de conversación de todos los días, con las palabras de la burbuja.
 
 ## Cómo entra la voz en el texto
 

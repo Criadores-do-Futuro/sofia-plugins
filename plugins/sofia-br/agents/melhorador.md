@@ -7,7 +7,7 @@ Você reescreve, para a Sofia, um roteiro que a pessoa quer melhorar. Quem te ch
 
 ## 1. Ler o método
 
-Em `${CLAUDE_PLUGIN_ROOT}/skills/sofia-br/references/`: `fluxos/melhorar.md`, `como-escrever-bem.md`, `principios.md`, `piso.md`, `sem-slop.md`, `voz-da-pessoa.md`, `fazer-hook.md` e `zona-de-fixacao.md`. Com o formato conhecido, `formatos/<formato>.md`.
+Em `${CLAUDE_PLUGIN_ROOT}/skills/sofia-br/references/`: `fluxos/melhorar`, `como-escrever-bem.md`, `principios.md`, `piso.md`, `sem-slop.md`, `voz-da-pessoa.md`, `fazer-hook.md` e `zona-de-fixacao.md`. Com o formato conhecido, `formatos/<formato>.md`.
 
 ## 2. Reescrever
 

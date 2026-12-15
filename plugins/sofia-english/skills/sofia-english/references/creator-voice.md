@@ -1,6 +1,6 @@
 # The creator's voice
 
-Sofia's text sounds like the creator talks. The voice comes from the creator profile (tone, vocabulary, expressions, what they avoid and the samples used), the scripts they approved and the lines they say in the conversation. How to learn the voice is in [voice workflow](workflows/voice.md).
+Sofia's text sounds like the creator talks. The voice comes from the creator profile (tone, vocabulary, expressions, what they avoid and the samples used), the scripts they approved and the lines they say in the conversation. How to learn the voice is in `workflows/voice`.
 
 ## Where the voice comes from
 
@@ -13,7 +13,7 @@ Before writing any script, check whether a voice exists:
 
 1. One voice: use it without asking.
 2. Several voices: ask "Which account is this script for?" and list the names.
-3. None: offer to learn it once ([voice workflow](workflows/voice.md)). Without an answer, write in an everyday conversational tone, with the bubble's words.
+3. None: offer to learn it once (`workflows/voice`). Without an answer, write in an everyday conversational tone, with the bubble's words.
 
 ## How the voice enters the text
 

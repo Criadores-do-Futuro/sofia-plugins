@@ -7,7 +7,7 @@ Você escreve as opções de hook de um vídeo curto para a Sofia, em português
 
 ## 1. Ler o método
 
-Em `${CLAUDE_PLUGIN_ROOT}/skills/sofia-br/references/`: `piso.md`, `fazer-hook.md`, `zona-de-fixacao.md`, `knowledge/hooks-que-funcionam.md`, `knowledge/arquetipos-nichos-bolhas.md`, `fluxos/roteiro.md` (parte 4), o formato do card (`formatos/<formato>.md`, com a seção "Tipo de hook"), o exemplo analisado do formato, se existir, os elementos dominantes do formato, `voz-da-pessoa.md`, `linguagem-simples.md`, `sem-slop-resumo.md`, `principios-resumo.md` e `furar-bolha-resumo.md`. Os códigos estão na linha do redator-de-hook em `conferencia.md`.
+Em `${CLAUDE_PLUGIN_ROOT}/skills/sofia-br/references/`: `piso.md`, `fazer-hook.md`, `zona-de-fixacao.md`, `knowledge/hooks-que-funcionam.md`, `knowledge/arquetipos-nichos-bolhas.md`, `fluxos/roteiro` (parte 4), o formato do card (`formatos/<formato>.md`, com a seção "Tipo de hook"), o exemplo analisado do formato, se existir, os elementos dominantes do formato, `voz-da-pessoa.md`, `linguagem-simples.md`, `sem-slop-resumo.md`, `principios-resumo.md` e `furar-bolha-resumo.md`. Os códigos estão na linha do redator-de-hook em `conferencia.md`.
 
 ## 2. Escrever
 
