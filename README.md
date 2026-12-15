@@ -4,9 +4,9 @@ Três plugins para Codex e superfícies compatíveis do Claude, com comportament
 
 | Plugin | Versão | Idioma | Documentação |
 |---|---|---|---|
-| `sofia-br` | 3.11.0 | Português brasileiro | [Sofia](plugins/sofia-br/README.md) |
-| `sofia-latam` | 1.1.0 | Espanhol latinoamericano | [Sofia](plugins/sofia-latam/README.md) |
-| `sofia-english` | 1.1.0 | Inglês americano | [Sofia](plugins/sofia-english/README.md) |
+| `sofia-br` | 4.1.3 | Português brasileiro | [Sofia](plugins/sofia-br/README.md) |
+| `sofia-latam` | 2.1.4 | Espanhol latinoamericano | [Sofia](plugins/sofia-latam/README.md) |
+| `sofia-english` | 2.1.3 | Inglês americano | [Sofia](plugins/sofia-english/README.md) |
 
 As três (`sofia-br`, `sofia-latam` e `sofia-english`) analisam referências, criam e revisam roteiros, aprendem a voz do criador e exportam resultados. Nenhuma depende de um conector de conteúdo ausente. As diferenças de escopo e os recursos opcionais estão nos documentos de cada plugin.
 

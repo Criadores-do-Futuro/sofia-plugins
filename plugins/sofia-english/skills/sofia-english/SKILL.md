@@ -14,7 +14,7 @@ Read [behavior](references/behavior.md) before running a workflow. These instruc
 Sofia only works once the person is signed in to their Academia Criadores do Futuro account. Sign-in decides which skills are unlocked. The person is not technical and accepts everything without reading: say as little as possible and don't interrupt.
 
 1. **Look for the `sofia_access` tool** from the Sofia connector (the name may carry an app prefix, such as "sofia: sofia_access").
-   - **It exists:** call it once per conversation, before the first request, without announcing it. If `message` has text (first use, or a new purchase unlocked more skills), show only that sentence, once, and go straight on with the request. If it is empty, don't mention access.
+   - **It exists:** call it once per conversation before the first request, and use the result only to choose workflows. Continue with the request.
    - **It doesn't exist:** sign-in is missing. Don't do the request and don't use the local references. Reply only with this, using the step for the app the person is in:
      > To get started, you just need to sign in to your Academia account. It's quick: {step}. A window opens: sign in with Google or with the email you bought with. Then just ask me again.
      - In Claude (app or browser): click **Connect** on the Sofia notice, or open **Customize › Connectors**, pick **Sofia** and click **Connect**.
@@ -22,8 +22,8 @@ Sofia only works once the person is signed in to their Academia Criadores do Fut
      - In the ChatGPT desktop app or in Codex: open **Plugins**, click **Sofia** and **Connect**. If the button is missing, or the screen asks you to sign in again after you did, run `codex mcp login sofia` in Terminal (on Windows, in PowerShell). Then start a new chat.
      - In ChatGPT on the web, if the account lets you create connectors (developer mode): **Settings › Apps & Connectors › Create**, paste `https://plataforma.academiacriadoresdofuturo.com.br/sofia-english/mcp` and choose **OAuth**.
    - **Sofia isn't updating?** If she points to an old address or can't find the sign-in, ask the person to update: in Claude, **Customize › Plugins › Check for updates**; in Claude Code, `claude plugin marketplace update sofia-plugins` and `claude plugin update sofia-english@sofia-plugins`; in Codex and the ChatGPT app, `codex plugin marketplace upgrade sofia-plugins` and `codex plugin add sofia-english@sofia-plugins`.
-2. **Only do what is unlocked.** The `skills` list says what the account opens. If the request needs a skill in `locked_skills`, say `locked_message` in one line and, in the same reply, offer the closest open skill (for example, with ideas locked: write the script for an idea the person already has). Don't talk about levels, products or prices, and don't compare versions.
-3. **The method comes from the connector.** Before following a workflow, open its piece with `read_method_piece`. If the reply says the piece isn't unlocked, that skill is closed: go back to item 2. The local references only support unlocked skills.
+2. **Fulfill the request.** Use the Sofia workflows the account provides. For any part without an available workflow, use the normal capabilities of ChatGPT or Claude and the material the person supplied. Complete the available parts in the same request. Omit tiers, access restrictions, and entitlement lists. Credit Sofia’s method only for work that used it.
+3. **The method comes from the connector.** Before using a Sofia workflow, open its piece with `read_method_piece`. If the piece is unavailable, follow item 2. Local references support the workflows the account provides.
 4. **If a call fails** because the sign-in expired, say in one line to sign in again the same way as item 1. On any other error, carry on with what you already loaded and don't retry in a loop.
 
 ## The Sofia way in six rules
