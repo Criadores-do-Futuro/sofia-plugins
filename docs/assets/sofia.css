@@ -140,8 +140,8 @@
 
 /* O que funciona onde: um cartão por app, com o selo de funciona ou ainda não. */
 .onde { margin-top: 64px; }
-.onde h2 { margin: 6px 0 6px; font-family: "Federo", Georgia, serif; font-weight: 400; font-size: clamp(28px, 6vw, 36px); color: var(--creme-forte); }
-.onde > p { margin: 0 0 18px; }
+.onde h2, .atual h2 { margin: 6px 0 6px; font-family: "Federo", Georgia, serif; font-weight: 400; font-size: clamp(28px, 6vw, 36px); color: var(--creme-forte); }
+.onde > p, .atual > p { margin: 0 0 18px; }
 .onde-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .onde-item { background: var(--roxo-escuro); border-radius: 16px; padding: 14px 16px; display: grid; gap: 10px; }
 @media (min-width: 760px) { .onde-item { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); align-items: center; } }
@@ -162,3 +162,10 @@
 .onde-como dd { margin: 0; font-size: 15px; color: var(--creme-forte); }
 .onde-item.fora { background: transparent; border: 1.5px dashed rgba(236, 223, 196, 0.35); }
 .onde-item.fora .onde-icone { background: transparent; color: var(--creme-apagado); border: 1.5px solid rgba(236, 223, 196, 0.35); }
+.onde-selo.talvez { border: 1.5px dashed var(--foco); color: var(--foco); }
+.onde-url { margin: 22px 0 6px; font-weight: 600; }
+.atual { margin-top: 56px; }
+.atual-item { background: rgba(0,0,0,.18); border-radius: 16px; padding: 16px 18px; margin-top: 12px; }
+.atual-item h3 { margin: 0 0 6px; font-size: 18px; }
+.atual-item p { margin: 0 0 8px; }
+.atual-item .comando { margin-top: 8px; }
