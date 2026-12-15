@@ -172,7 +172,7 @@
         </li>
         <li class="onde-item">
           <div class="onde-app"><span class="onde-icone"><img src="../assets/logo-openai.svg" alt="" width="22" height="22"></span><span><strong>App de ChatGPT para computadora</strong><small>Mac y Windows</small></span><span class="onde-selo sim">Funciona</span></div>
-          <dl class="onde-como"><div><dt>Instalar</dt><dd>Botón <strong>Copiar y abrir ChatGPT</strong></dd></div><div><dt>Entrar a tu cuenta</dt><dd><strong>Complementos › Sofia › Conectar</strong></dd></div></dl>
+          <dl class="onde-como"><div><dt>Instalar</dt><dd>Botón <strong>Copiar y abrir ChatGPT</strong></dd></div><div><dt>Entrar a tu cuenta</dt><dd><strong>Complementos › Sofia › Conectar</strong>. Si no abre: <strong>codex mcp login sofia</strong> en la Terminal</dd></div></dl>
         </li>
         <li class="onde-item">
           <div class="onde-app"><span class="onde-icone"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 9l3 3-3 3M11 15h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Claude Code</strong><small>en la terminal</small></span><span class="onde-selo sim">Funciona</span></div>
@@ -186,11 +186,35 @@
           <div class="onde-app"><span class="onde-icone"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span><strong>Celular</strong><small>Claude o ChatGPT</small></span><span class="onde-selo nao">Todavía no</span></div>
           <dl class="onde-como"><div><dt>Instalar</dt><dd>La instalación es solo desde la computadora</dd></div><div><dt>Entrar a tu cuenta</dt><dd>—</dd></div></dl>
         </li>
-        <li class="onde-item fora">
-          <div class="onde-app"><span class="onde-icone"><img src="../assets/logo-openai.svg" alt="" width="22" height="22"></span><span><strong>ChatGPT en el navegador</strong><small>chatgpt.com</small></span><span class="onde-selo nao">Todavía no</span></div>
-          <dl class="onde-como"><div><dt>Instalar</dt><dd>Usa la app de ChatGPT para computadora</dd></div><div><dt>Entrar a tu cuenta</dt><dd>—</dd></div></dl>
+        <li class="onde-item">
+          <div class="onde-app"><span class="onde-icone"><img src="../assets/logo-openai.svg" alt="" width="22" height="22"></span><span><strong>ChatGPT en el navegador</strong><small>chatgpt.com, modo desarrollador</small></span><span class="onde-selo talvez">Depende</span></div>
+          <dl class="onde-como"><div><dt>Instalar</dt><dd><strong>Configuración › Aplicaciones y conectores › Crear</strong>, con la dirección de abajo</dd></div><div><dt>Entrar a tu cuenta</dt><dd>Elige <strong>OAuth</strong> y entra con tu cuenta de la Academia</dd></div></dl>
         </li>
       </ul>
+      <p class="onde-url">Dirección para ChatGPT en el navegador</p>
+      <div class="comando"><code>https://plataforma.academiacriadoresdofuturo.com.br/sofia-latam/mcp</code><button class="copiar" type="button" data-copiado="Copiado">Copiar</button></div>
+    </section>
+
+    <section class="atual" id="atualizar">
+      <span class="etiqueta">Versiones nuevas</span>
+      <h2>Sofia se actualiza sola</h2>
+      <p>Actívalo una vez y las versiones nuevas llegan sin que hagas nada. Si instalaste antes de diciembre, lo necesitas para que funcione el inicio de sesión.</p>
+      <div class="atual-item">
+        <h3>Claude, en la app y en el navegador</h3>
+        <p>En <strong>Personalizar › Plugins</strong>, abre el marketplace de Sofia y activa <strong>Sync automatically</strong>. Para buscar ahora, haz clic en <strong>Check for updates</strong>.</p>
+      </div>
+      <div class="atual-item">
+        <h3>Claude Code</h3>
+        <p>Escribe <strong>/plugin</strong>, abre la pestaña <strong>Marketplaces</strong>, elige <strong>sofia-plugins</strong> y activa la actualización automática. Para actualizar ahora:</p>
+        <div class="comando"><code>claude plugin marketplace update sofia-plugins</code><button class="copiar" type="button" data-copiado="Copiado">Copiar</button></div>
+        <div class="comando"><code>claude plugin update sofia-latam@sofia-plugins</code><button class="copiar" type="button" data-copiado="Copiado">Copiar</button></div>
+      </div>
+      <div class="atual-item">
+        <h3>App de ChatGPT y Codex</h3>
+        <p>En ChatGPT de empresa o escuela, la actualización llega sola cada día. En la cuenta personal, actualiza en la Terminal (en Windows, en PowerShell) y abre un chat nuevo:</p>
+        <div class="comando"><code>codex plugin marketplace upgrade sofia-plugins</code><button class="copiar" type="button" data-copiado="Copiado">Copiar</button></div>
+        <div class="comando"><code>codex plugin add sofia-latam@sofia-plugins</code><button class="copiar" type="button" data-copiado="Copiado">Copiar</button></div>
+      </div>
     </section>
 
     <section class="cerebro-secao">
