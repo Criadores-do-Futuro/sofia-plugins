@@ -29,7 +29,7 @@
   // Diminui a fonte até o texto caber na largura (os rótulos mudam de tamanho de um idioma para outro).
   function caber(t, max) {
     var tam = parseFloat(t.style.fontSize);
-    while (t.getComputedTextLength() > max && tam > 8) {
+    while (t.getComputedTextLength() > max && tam > 6) {
       tam -= 0.5;
       t.style.fontSize = tam + "px";
     }
@@ -249,7 +249,104 @@
     };
   }
 
-  var MONTAGENS = { claude: montarClaude, chatgpt: montarChatgpt };
+  // ---------- ChatGPT sem "Adicionar um marketplace": Plugins → + → servidor MCP personalizado ----------
+  // Para quem não vê o marketplace no menu. O formulário pede Nome, URL e Autenticação (OAuth); depois
+  // a Sofia aparece em Plugins com o botão Conectar.
+  function montarMcp(svg, d) {
+    var j = janela(svg, "mcp", d);
+    var a = { plugins: j.item };
+
+    var chat = el("g", { class: "g-cena g-chat" }, j.tela);
+    [[78, 150], [94, 110], [110, 130]].forEach(function (b) {
+      el("rect", { x: j.M + 20, y: b[0], width: Math.min(b[1], j.W - 40), height: 8, rx: 4, class: "g-barra" }, chat);
+    });
+    el("rect", { x: j.M + 10, y: 166, width: 296 - j.M - 10, height: 26, rx: 13, class: "g-campo" }, chat);
+    el("circle", { cx: 282, cy: 179, r: 8, class: "g-ponto-escuro" }, chat);
+
+    var plugins = el("g", { class: "g-cena g-plugins" }, j.tela);
+    caber(texto(plugins, j.M, 44, d.plugins, 14, "g-forte"), j.W - 90);
+    a.adicionar = pilula(plugins, "+ " + d.adicionar, { direita: 308, y: 28, h: 22, fonte: 11 }).g;
+    grade(plugins, j);
+    var sofia = cartaoSofia(plugins, j);
+    var conectar = el("g", { class: "g-cena g-m-conectar" }, sofia.g);
+    a.conectar = pilula(conectar, d.conectar, { direita: 300, y: 96, h: 20, fonte: 10.5 }).g;
+    var conectado = el("g", { class: "g-cena g-m-conectado" }, sofia.g);
+    pilula(conectado, "✓ " + d.conectado, { direita: 300, y: 96, h: 20, fonte: 10.5, classe: "g-pilula-ok" });
+
+    // o menu do +: três opções, a do servidor MCP por último
+    var menu = el("g", { class: "g-cena g-menu" }, j.tela);
+    var caixaMenu = el("rect", { y: 54, height: 84, rx: 8, class: "g-caixa" }, menu);
+    var itemMenu = el("rect", { y: 108, height: 24, rx: 6, class: "g-item-menu" }, menu);
+    var ts = [texto(menu, 0, 75, d.criar, 10.5, "g-apagado"), texto(menu, 0, 98, d.pacote, 10.5, "g-apagado"),
+              texto(menu, 0, 124, d.item, 10.5, "g-forte")];
+    var wMenu = Math.min(250, Math.max.apply(null, ts.map(function (t) { return t.getComputedTextLength(); })) + 28);
+    var xMenu = 308 - wMenu;
+    caixaMenu.setAttribute("x", xMenu);
+    caixaMenu.setAttribute("width", wMenu);
+    itemMenu.setAttribute("x", xMenu + 4);
+    itemMenu.setAttribute("width", wMenu - 8);
+    ts.forEach(function (t) { t.setAttribute("x", xMenu + 14); caber(t, wMenu - 28); });
+    a.item = itemMenu;
+
+    // o formulário: Nome, URL, Autenticação
+    var dialogo = el("g", { class: "g-cena g-dialogo" }, j.tela);
+    veuECaixa(dialogo, 28, 176);
+    caber(texto(dialogo, 46, 47, d.titulo, 12, "g-forte"), 228);
+    function campo(rotulo, y, classe) {
+      texto(dialogo, 46, y - 4, rotulo, 9.5, "g-apagado");
+      return el("rect", { x: 46, y: y, width: 228, height: 22, rx: 6, class: "g-entrada " + classe }, dialogo);
+    }
+    a.nome = campo(d.nome, 68, "g-m-campo-nome");
+    a.url = campo(d.url, 104, "g-m-campo-url");
+    a.auth = campo(d.autenticacao, 140, "g-m-campo-auth");
+    var nome = el("g", { class: "g-cena g-m-nome" }, dialogo);
+    texto(nome, 54, 83, "Sofia", 10.5, "g-codigo");
+    var url = el("g", { class: "g-cena g-m-url" }, dialogo);
+    caber(texto(url, 54, 119, d.endereco.replace(/^https:\/\//, ""), 9.5, "g-codigo"), 212);
+    var auth = el("g", { class: "g-cena g-m-auth-vazio" }, dialogo);
+    el("path", { d: "M262 149 l4 4 l4 -4", class: "g-m-seta" }, auth);
+    var oauth = el("g", { class: "g-cena g-m-oauth" }, dialogo);
+    texto(oauth, 54, 155, "OAuth", 10.5, "g-forte");
+    el("path", { d: "M262 149 l4 4 l4 -4", class: "g-m-seta" }, oauth);
+    var chip1 = el("g", { class: "g-cena g-m-chip1" }, dialogo);
+    pilula(chip1, d.colar, { direita: 274, y: 52, h: 16, fonte: 9.5, classe: "g-pilula-chip" });
+    var chip2 = el("g", { class: "g-cena g-m-chip2" }, dialogo);
+    pilula(chip2, d.colar, { direita: 274, y: 88, h: 16, fonte: 9.5, classe: "g-pilula-chip" });
+    var botao = pilula(dialogo, d.botao, { direita: 274, y: 172, h: 22, fonte: 10.5 });
+    a.botao = botao.g;
+    el("text", { x: botao.x - 12, y: 187, class: "g-texto g-apagado", style: "font-size:10.5px", "text-anchor": "end" }, dialogo, d.cancelar);
+
+    return function (g) {
+      return [
+        [0, function () {
+          g.estado({ tela: "chat", menu: 0, dialogo: 0, sofia: 0, mnome: 0, murl: 0, moauth: 0, mchip: 0, mfoco: 0, mconectado: 0 });
+          g.passo(1); g.anel(null); g.mover(250, 186, true);
+        }],
+        [500, function () { g.anel(a.plugins); }],
+        [300, function () { g.irPara(a.plugins); }],
+        [900, function () { g.clicar(); g.estado({ tela: "plugins" }); g.anel(null); }],
+        [700, function () { g.passo(2); g.anel(a.adicionar); g.irPara(a.adicionar); }],
+        [900, function () { g.clicar(); g.estado({ menu: 1 }); g.anel(null); }],
+        [700, function () { g.anel(a.item); g.irPara(a.item); }],
+        [1000, function () { g.clicar(); g.estado({ menu: 0, dialogo: 1 }); g.anel(null); }],
+        [700, function () { g.passo(3); g.anel(a.nome); g.irPara(a.nome); }],
+        [800, function () { g.clicar(); g.estado({ mfoco: "nome", mchip: 1 }); g.anel(null); }],
+        [500, function () { g.estado({ mnome: 1 }); }],
+        [700, function () { g.passo(4); g.estado({ mchip: 0 }); g.anel(a.url); g.irPara(a.url); }],
+        [800, function () { g.clicar(); g.estado({ mfoco: "url", mchip: 2 }); g.anel(null); }],
+        [500, function () { g.estado({ murl: 1 }); }],
+        [700, function () { g.passo(5); g.estado({ mchip: 0 }); g.anel(a.auth); g.irPara(a.auth); }],
+        [800, function () { g.clicar(); g.estado({ mfoco: "auth", moauth: 1 }); g.anel(null); }],
+        [700, function () { g.estado({ mfoco: 0 }); g.anel(a.botao); g.irPara(a.botao); }],
+        [900, function () { g.clicar(); g.estado({ dialogo: 0, sofia: 1 }); g.anel(null); }],
+        [700, function () { g.passo(6); g.anel(a.conectar); g.irPara(a.conectar); }],
+        [900, function () { g.clicar(); g.estado({ mconectado: 1 }); g.anel(null); }],
+        [3000, null] // segura o final antes de recomeçar
+      ];
+    };
+  }
+
+  var MONTAGENS = { claude: montarClaude, chatgpt: montarChatgpt, mcp: montarMcp };
 
   // ---------- O motor: cursor, anel, clique, passos, pausa ----------
   function iniciar(figura) {
