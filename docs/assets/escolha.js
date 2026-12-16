@@ -74,3 +74,17 @@
     });
   });
 })();
+
+// Android: o link do ChatGPT ou do Claude abriria o aplicativo, onde não dá para adicionar a Sofia. O intent://
+// manda abrir no Chrome; sem o Chrome, o próprio navegador abre o endereço normal (browser_fallback_url).
+// No iPhone, o endereço já leva a exceção oficial (no_universal_links) e fica no navegador.
+(function () {
+  if (!/Android/i.test(navigator.userAgent || "")) return;
+  document.querySelectorAll("a[data-navegador]").forEach(function (a) {
+    var url = a.href.split("#")[0];
+    var semEsquema = url.replace(/^https:\/\//, "");
+    a.href = "intent://" + semEsquema + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" +
+      encodeURIComponent(url) + ";end";
+    a.removeAttribute("target");
+  });
+})();
