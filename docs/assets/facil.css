@@ -218,3 +218,4 @@ main.facil:not([data-app="chatgpt"]) [data-app-so="chatgpt"] { display: none; }
 .f-cel > .f-nav-t { margin: 0; }
 .f-cel .f-lista { margin: 0; }
 .f-cel .f-cel-aviso { margin-top: 8px; }
+.f-abriu-app { margin-top: 4px; }
