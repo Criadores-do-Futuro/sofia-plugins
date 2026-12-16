@@ -82,6 +82,7 @@ Las demás reglas de escritura están en [cómo escribir bien](references/como-e
 
 | Pedido | Flujo |
 |---|---|
+| Qué hace Sofia, habilidades, accesos | `flujos/sobre-sofia` |
 | Ideas de video, lluvia de ideas, qué grabar | `flujos/ideas` |
 | Investigar el asunto (hechos con fuente) o la burbuja (cómo habla el público) | `flujos/investigacion` |
 | Hook, guion nuevo, estilos de grabación | `flujos/guion` |

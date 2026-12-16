@@ -65,6 +65,7 @@ Leia o fluxo inteiro antes de começar. A pessoa pode entrar em qualquer etapa: 
 
 | A pessoa pede | Fluxo |
 |---|---|
+| O que a Sofia faz, habilidades, acessos | `fluxos/sobre-a-sofia` |
 | Configurar, escolher onde salvar, primeira conversa | `fluxos/preparar` |
 | Ideias, brainstorm, "sobre o que eu falo", escolher bolha | `fluxos/ideias` |
 | Pesquisar um assunto, conferir fato, ler o que a bolha comenta | `fluxos/pesquisa` |

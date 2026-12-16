@@ -88,6 +88,7 @@ Writing is kept apart from reviewing. Each stage has writers and reviewers:
 
 | The creator wants | Workflow |
 |---|---|
+| What Sofia does, her skills, her access | `workflows/about-sofia` |
 | Video ideas, a brainstorm, what to post next | `workflows/ideas` |
 | Facts with sources, bubble research, comments | `workflows/research` |
 | Hooks (with or without a full video brief) | `workflows/hooks` |
