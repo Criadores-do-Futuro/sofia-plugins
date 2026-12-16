@@ -212,3 +212,9 @@ main.facil:not([data-app="chatgpt"]) [data-app-so="chatgpt"] { display: none; }
 .f-todo-l svg { display: block; width: 30px; height: 30px; margin: 0 auto 6px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 .f-todo-l li::after { content: "✓"; display: block; color: #8fd6cc; margin-top: 2px; }
 .f-todo-txt { margin: 0; }
+
+/* O jeito do celular: um botão grande e poucos passos. */
+.f-cel { display: grid; gap: 14px; }
+.f-cel > .f-nav-t { margin: 0; }
+.f-cel .f-lista { margin: 0; }
+.f-cel .f-cel-aviso { margin-top: 8px; }
