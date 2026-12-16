@@ -199,3 +199,16 @@ main.facil:not([data-app="chatgpt"]) [data-app-so="chatgpt"] { display: none; }
 .f-ver-mcp .f-lista li { min-width: 0; }
 .f-copiavel .comando code { font-size: 17px; white-space: normal; overflow-wrap: anywhere; }
 .f-copiavel .comando.copiado-ok { background: rgba(31,122,112,.45); }
+
+/* Faça pelo navegador (ChatGPT) e "funciona em todo lugar" */
+.f-navegador { margin: 14px 0 18px; padding: 16px 18px; border-radius: 18px; background: rgba(246,234,211,.08); border: 2px dashed rgba(246,234,211,.45); }
+.f-navegador p { margin: 0 0 10px; }
+.f-nav-t { font-weight: 800; font-size: 1.1em; color: var(--creme-forte); }
+.f-navegador .f-grande { margin: 6px 0 10px; }
+.f-todo { margin-top: 16px; padding: 16px 18px; border-radius: 18px; background: rgba(31,122,112,.22); border: 2px solid #1f7a70; }
+.f-todo-t { margin: 0 0 10px; font-weight: 800; color: var(--creme-forte); }
+.f-todo-l { list-style: none; margin: 0 0 10px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.f-todo-l li { min-width: 0; text-align: center; padding: 10px 4px; border-radius: 12px; background: rgba(246,234,211,.1); font-weight: 700; font-size: .9em; line-height: 1.25; }
+.f-todo-l svg { display: block; width: 30px; height: 30px; margin: 0 auto 6px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.f-todo-l li::after { content: "✓"; display: block; color: #8fd6cc; margin-top: 2px; }
+.f-todo-txt { margin: 0; }
