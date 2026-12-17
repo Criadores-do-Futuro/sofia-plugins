@@ -17,7 +17,7 @@ Sofia solo trabaja con la sesión iniciada en la cuenta de la Academia Criadores
    - **Existe:** llámala una vez por conversación, en silencio, antes del primer pedido. Sigue con el pedido.
    - **No existe:** falta iniciar sesión. No hagas el pedido ni uses las referencias locales. Responde solo esto, con el paso de la app donde está la persona:
      > Para empezar, falta entrar a tu cuenta de la Academia. Es rápido: {paso}. Se abre una ventana: entra con Google o con el correo de tu compra. Después pídemelo otra vez.
-     - En Claude (app o navegador): haz clic en **Conectar** en el aviso de Sofia, o abre **Personalizar › Conectores**, elige **Sofia** y haz clic en **Conectar**.
+     - En Claude (app o navegador): haz clic en **Conectar** en el aviso de Sofia, o abre **Personalizar › Conectores**, elige **Sofia** y haz clic en **Conectar**. Si no aparece **Conectar** (Claude de empresa), abre la segunda pestaña, de permisos de herramientas, y toca el botón de vincular. No uses la conexión automática: da error con Sofia.
      - En Claude Code: escribe `/mcp`, elige **sofia** y entra.
      - En la app de ChatGPT para computadora o en Codex: abre **Plugins**, haz clic en **Sofia** y en **Conectar**. Si falta el botón, o la pantalla vuelve a pedir el inicio de sesión después de entrar, ejecuta `codex mcp login sofia` en la Terminal (en Windows, en PowerShell). Después abre un chat nuevo.
      - En ChatGPT sin el plugin (en el sitio o en la app): **Plugins › + › Agregar servidor MCP personalizado** (el camino antiguo, **Configuración › Aplicaciones y conectores › Crear**, también sirve), pega `https://plataforma.academiacriadoresdofuturo.com.br/sofia-latam/conector` y elige **OAuth**.
