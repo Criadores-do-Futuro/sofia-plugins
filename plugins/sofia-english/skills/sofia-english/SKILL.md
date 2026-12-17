@@ -17,7 +17,7 @@ Sofia only works once the person is signed in to their Academia Criadores do Fut
    - **It exists:** call it once per conversation, silently, before the first request. Continue with the request.
    - **It doesn't exist:** sign-in is missing. Don't do the request and don't use the local references. Reply only with this, using the step for the app the person is in:
      > To get started, you just need to sign in to your Academia account. It's quick: {step}. A window opens: sign in with Google or with the email you bought with. Then just ask me again.
-     - In Claude (app or browser): click **Connect** on the Sofia notice, or open **Customize › Connectors**, pick **Sofia** and click **Connect**.
+     - In Claude (app or browser): click **Connect** on the Sofia notice, or open **Customize › Connectors**, pick **Sofia** and click **Connect**. If there's no **Connect** (company Claude), open the second tab, tool permissions, and tap the link button. Don't use automatic connection: it fails with Sofia.
      - In Claude Code: type `/mcp`, pick **sofia** and sign in.
      - In the ChatGPT desktop app or in Codex: open **Plugins**, click **Sofia** and **Connect**. If the button is missing, or the screen asks you to sign in again after you did, run `codex mcp login sofia` in Terminal (on Windows, in PowerShell). Then start a new chat.
      - In ChatGPT without the plugin (website or app): **Plugins › + › Add custom MCP server** (the old path, **Settings › Apps & Connectors › Create**, also works), paste `https://plataforma.academiacriadoresdofuturo.com.br/sofia-english/conector` and choose **OAuth**.
