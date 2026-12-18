@@ -275,3 +275,8 @@ main.facil:not([data-app="chatgpt"]) [data-app-so="chatgpt"] { display: none; }
   .f-dedo::after { animation: none; opacity: .9; }
   .f-nao, .f-brilho { animation: none; }
 }
+
+/* Vídeo curto do jeito do celular, logo depois dos passos. */
+.f-video { margin: 4px 0 0; display: grid; gap: 8px; justify-items: start; }
+.f-video-t { font-weight: 800; font-size: 17px; color: var(--creme-forte); }
+.f-video video { display: block; width: min(100%, 260px); height: auto; border-radius: 14px; border: 2px solid rgba(246,238,220,.18); background: #111; }
